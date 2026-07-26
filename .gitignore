@@ -1,35 +1,69 @@
-./.env
-*__pycache__*
-.svn/
-html/cake3/rd_cake/tmp/cache/persistent/*
-html/cake3/rd_cake/tmp/cache/models/*
-html/cake3/rd_cake/tmp/cache/views/*
-html/cake3/rd_cake/tmp/sessions/*
-html/cake3/rd_cake/tmp/tests/*
-html/cake3/rd_cake/logs/*
+# ============================================================
+# Секрети та локальні конфіги
+# ============================================================
+.env
+.env.local
 
+# ============================================================
+# Python (backend/)
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyo
 
-html/cake2/rd_cake/tmp/cache/persistent/*
-html/cake2/rd_cake/tmp/cache/models/*
-html/cake2/rd_cake/tmp/cache/views/*
-html/cake2/rd_cake/tmp/sessions/*
-html/cake2/rd_cake/tmp/tests/*
-html/cake2/rd_cake/tmp/csvexport/*
-html/cake2/rd_cake/tmp/logs/*
+# ============================================================
+# Node.js (ws/)
+# ============================================================
+ws/node_modules/
+ws/package-lock.json
+ws/.env
 
-html/cake3/rd_cake/webroot/files/imagecache/*
+# ============================================================
+# CakePHP 2 (cake2/rd_cake/)
+# ============================================================
+cake2/rd_cake/vendor/
+cake2/rd_cake/tmp/cache/persistent/*
+cake2/rd_cake/tmp/cache/models/*
+cake2/rd_cake/tmp/cache/views/*
+cake2/rd_cake/tmp/sessions/*
+cake2/rd_cake/tmp/tests/*
+cake2/rd_cake/tmp/csvexport/*
+cake2/rd_cake/tmp/logs/*
+!cake2/rd_cake/tmp/**/.gitkeep
+cake2/rd_cake/logs/*.log
+!cake2/rd_cake/logs/.gitkeep
 
-!html/cake3/rd_cake/tmp/cache/persistent/empty
-!html/cake3/rd_cake/tmp/cache/models/empty
-!html/cake3/rd_cake/tmp/cache/views/empty
-!html/cake3/rd_cake/tmp/sessions/empty
-!html/cake3/rd_cake/tmp/tests/empty
-!html/cake3/rd_cake/logs/empty
+# ============================================================
+# CakePHP 3 (cake3/rd_cake/)
+# ============================================================
+cake3/rd_cake/vendor/
+cake3/rd_cake/tmp/*
+!cake3/rd_cake/tmp/.gitkeep
+!cake3/rd_cake/tmp/cache/.gitkeep
+!cake3/rd_cake/tmp/cache/persistent/.gitkeep
+!cake3/rd_cake/tmp/cache/views/.gitkeep
+!cake3/rd_cake/tmp/cache/models/.gitkeep
+!cake3/rd_cake/tmp/sessions/.gitkeep
+!cake3/rd_cake/tmp/tests/.gitkeep
+!cake3/rd_cake/tmp/logs/.gitkeep
+cake3/rd_cake/logs/*.log
+!cake3/rd_cake/logs/.gitkeep
+cake3/rd_cake/webroot/files/imagecache/*
+!cake3/rd_cake/webroot/files/imagecache/.gitkeep
 
-!html/cake2/rd_cake/tmp/cache/persistent/empty
-!html/cake2/rd_cake/tmp/cache/models/empty
-!html/cake2/rd_cake/tmp/cache/views/empty
-!html/cake2/rd_cake/tmp/sessions/empty
-!html/cake2/rd_cake/tmp/tests/empty
-!html/cake2/rd_cake/tmp/csvexport/empty
-!html/cake2/rd_cake/tmp/logs/empty
+# ============================================================
+# ExtJS frontend (rd/) — Sencha Cmd generated artifacts
+# ============================================================
+rd/build/
+rd/bootstrap.js
+rd/bootstrap.json
+rd/bootstrap.jsonp
+rd/bootstrap.css
+rd/.sencha/app/codegen.json
+
+# ============================================================
+# Логи, OS-сміття
+# ============================================================
+*.log
+.DS_Store
+Thumbs.db

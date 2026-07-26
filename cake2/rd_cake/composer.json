@@ -1,0 +1,25 @@
+{
+    "name": "radiusdesk/rd-cake2",
+    "description": "RadiusDesk CakePHP 2 Application",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=5.3.0",
+        "cakephp/cakephp": "~2.10",
+        "tecnickcom/tcpdf": "^6.2"
+    },
+    "autoload": {
+        "classmap": [
+            "Lib/voucher_pdf.php",
+            "Lib/label_pdf.php",
+            "Lib/generic_pdf.php"
+        ]
+    },
+    "config": {
+        "policy": {
+            "advisories": {
+                "ignore-id": ["PKSA-wx2k-k564-z67n", "PKSA-hv96-tqmc-t3j9", "PKSA-8jvz-y796-qyx9"]
+            }
+        }
+    }
+}
