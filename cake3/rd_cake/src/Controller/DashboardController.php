@@ -335,13 +335,14 @@ class DashboardController extends AppController{
         $isRootUser = false;
         
         $display = 'take_setting'; //Default is to take the settings value 
-   
+    
         if($auto_compact){
             $display = 'compact'; //Override setting due to screen size to small
         }
         
         //White Label
         $white_label    = [];
+        $tabs           = [];
         
         if( $group == Configure::read('group.admin')){  //Admin
             $cls = 'admin';
@@ -363,9 +364,7 @@ class DashboardController extends AppController{
                 $white_label['imgFile']    = $ap_logo_path.Configure::read('whitelabel.imgFile');
             }
             
-        }
-        
-        if( $group == Configure::read('group.ap')){  //Or AP
+        }elseif( $group == Configure::read('group.ap')){  //Or AP
             $cls = 'access_provider';
             $tabs= $this->_build_ap_tabs($id,$display);  //We DO care for rights here!  
             //$tabs    = array();
