@@ -226,40 +226,43 @@ class DataUsagesController extends AppController {
             $id = 1;
             
             foreach($q_r as $tt){
-                $nas        = $tt->nasidentifier;      
-                $ent_nas    = $this->{'DynamicClients'}->find()->where(['DynamicClients.nasidentifier' => $nas])->first();		
+                $nas        = $tt->nasidentifier;
+                $ent_nas    = $this->{'DynamicClients'}->find()->where(['DynamicClients.nasidentifier' => $nas])->first();
+                $nas_name   = $nas;
                 if($ent_nas){
                     $nas_name   = $ent_nas->name;
                     if($ent_nas->data_limit_active){
                         $slot_start = FrozenTime::createFromTimestamp(
                             $this->_start_of_month($ent_nas->data_limit_reset_on,$ent_nas->data_limit_reset_hour,$ent_nas->data_limit_reset_minute));
-                        $end_time   = $slot_start; 
+                        $end_time   = $slot_start;
                         $slot_end   = $end_time->addMonth(1)->subMinute(1);
-                    
                     }else{
-                        $slot_start = FrozenTime::now()->startOfMonth(); 
+                        $slot_start = FrozenTime::now()->startOfMonth();
                         $slot_end   = $start_time->addMonth(1)->subMinute(1);
                     }
-                    $new_where = $where;                 
-                    array_push($new_where,array('UserStats.timestamp >=' =>  $slot_start));
-                    array_push($new_where,array('UserStats.timestamp <=' =>  $slot_end));
-                    array_push($new_where,array('UserStats.nasidentifier' => $nas));
-                    $q_us = $this->UserStats->find()->select($fields)
-                        ->where($new_where)
-                        ->order(['data_total' => 'DESC'])
-                        ->group(['UserStats.nasidentifier'])
-                        ->first();
-                    if($q_us){
-                        array_push($top,
-                            [
-                                'nasid'         => $nas,
-								'nasname'		=> $nas_name,
-                                'data_in'       => $q_us->data_in,
-                                'data_out'      => $q_us->data_out,
-                                'data_total'    => $q_us->data_total,
-                            ]
-                        );
-                    }   
+                }else{
+                    $slot_start = FrozenTime::now()->startOfMonth();
+                    $slot_end   = $start_time->addMonth(1)->subMinute(1);
+                }
+                $new_where = $where;
+                array_push($new_where,array('UserStats.timestamp >=' =>  $slot_start));
+                array_push($new_where,array('UserStats.timestamp <=' =>  $slot_end));
+                array_push($new_where,array('UserStats.nasidentifier' => $nas));
+                $q_us = $this->UserStats->find()->select($fields)
+                    ->where($new_where)
+                    ->order(['data_total' => 'DESC'])
+                    ->group(['UserStats.nasidentifier'])
+                    ->first();
+                if($q_us){
+                    array_push($top,
+                        [
+                            'nasid'         => $nas,
+                            'nasname'       => $nas_name,
+                            'data_in'       => $q_us->data_in,
+                            'data_out'      => $q_us->data_out,
+                            'data_total'    => $q_us->data_total,
+                        ]
+                    );
                 }
             }
             return $top;     
@@ -281,7 +284,7 @@ class DataUsagesController extends AppController {
             foreach($q_r as $tt){
                 $nas        = $tt->nasidentifier;
                 
-                $nas_name   = "(UNKNOWN)";
+                $nas_name   = $nas;
                 $ent_nas    = $this->{'DynamicClients'}->find()->where(['DynamicClients.nasidentifier' => $nas])->first();
                 if($ent_nas){
                     $nas_name   = $ent_nas->name;
@@ -303,71 +306,78 @@ class DataUsagesController extends AppController {
     }
 
     private function _getTopTen($day,$span){
-    
+
         $top_ten        = [];
-        $where          = $this->base_search;  
-        
+        $where          = $this->base_search;
+
+        $split_by_raw   = $this->request->getQuery('split_by');
+        $split_by       = $split_by_raw ? array_filter(array_map('trim', explode(',', $split_by_raw))) : [];
+        $split_mac      = in_array('mac', $split_by);
+        $split_nasid    = in_array('nasid', $split_by);
+
         if($span == 'day'){
             $slot_start     = "$day ".'00:00:00';
             $slot_end       = "$day ".'23:59:59';
         }
-        
+
         if($span == 'week'){
             $pieces         = explode('-', $day);
             $start_day      = date('Y-m-d', strtotime('this week', mktime(0, 0, 0, $pieces[1],$pieces[2], $pieces[0])));
             $pieces         = explode('-',$start_day);
             $end_day        = date('Y-m-d',strtotime('+7 day', mktime(0, 0, 0, $pieces[1],$pieces[2], $pieces[0])));
-              
+
             $slot_start     = "$start_day ".'00:00:00';
             $slot_end       = "$end_day ".'23:59:59';
         }
-        
-         if($span == 'month'){
-            //$givenday = date("w", mktime(0, 0, 0, MM, dd, yyyy));
+
+        if($span == 'month'){
             $pieces         = explode('-', $day);
             $start_day      = date('Y-m-d', strtotime('first day of', mktime(0, 0, 0, $pieces[1],$pieces[2], $pieces[0])));
-            $end            = cal_days_in_month(CAL_GREGORIAN, $pieces[1], $pieces[0]); 
+            $end            = cal_days_in_month(CAL_GREGORIAN, $pieces[1], $pieces[0]);
             $end_day        = date('Y-m-d',strtotime('+'.$end.' day', mktime(0, 0, 0, $pieces[1],$pieces[2], $pieces[0])));
-           
-            if($this->data_limit_active){           
+
+            if($this->data_limit_active){
                 $slot_start = FrozenTime::createFromTimestamp($this->_start_of_month($this->start_of_month,$this->start_hour,$this->start_minute));
-                $end_time   = $slot_start; 
-                $slot_end   = $end_time->addMonth(1)->subMinute(1); 
+                $end_time   = $slot_start;
+                $slot_end   = $end_time->addMonth(1)->subMinute(1);
             }else{
-                $start_time = FrozenTime::now()->startOfMonth();    
-                $slot_start = $start_time->startOfDay(); 
-                $slot_end   = $start_time->addMonth(1)->subMinute(1);     
+                $start_time = FrozenTime::now()->startOfMonth();
+                $slot_start = $start_time->startOfDay();
+                $slot_end   = $start_time->addMonth(1)->subMinute(1);
             }
         }
-        
+
         array_push($where, ['UserStats.timestamp >=' => $slot_start]);
         array_push($where, ['UserStats.timestamp <=' => $slot_end]);
-        
+
         $fields = $this->fields;
-        array_push($fields, 'UserStats.username','UserStats.callingstationid');
-        
+        array_push($fields, 'UserStats.username', 'UserStats.callingstationid', 'UserStats.nasidentifier');
+
+        $group = ['UserStats.username'];
+        if($split_mac)   { $group[] = 'UserStats.callingstationid'; }
+        if($split_nasid) { $group[] = 'UserStats.nasidentifier'; }
+
         $q_r = $this->UserStats->find()->select($fields)
             ->where($where)
             ->order(['data_total' => 'DESC'])
-            ->group(['UserStats.username'])
+            ->group($group)
             ->all();
-    
+
         $id = 1;
         foreach($q_r as $tt){
-            $username   = $tt->username;
-            $mac        = $tt->callingstationid;
-            array_push($top_ten, 
+            array_push($top_ten,
                 [
                     'id'            => $id,
-                    'username'      => $username,
-                    'mac'           => $mac,
+                    'username'      => $tt->username,
+                    'mac'           => $tt->callingstationid,
+                    'nasid'         => $tt->nasidentifier,
                     'data_in'       => $tt->data_in,
                     'data_out'      => $tt->data_out,
                     'data_total'    => $tt->data_total,
                 ]
             );
             $id++;
-        } 
+        }
         return $top_ten;
     }
     

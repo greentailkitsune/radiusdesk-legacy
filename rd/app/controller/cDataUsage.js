@@ -96,6 +96,12 @@ Ext.define('Rd.controller.cDataUsage', {
             'pnlDataUsage #btnSeeMore' : {
                 click       : me.openActivityViewer
             },
+            'pnlDataUsage #cbSplitMac' : {
+                change      : me.reload
+            },
+            'pnlDataUsage #cbSplitNasid' : {
+                change      : me.reload
+            },
             
             //ADD ON - RADIUS Clients
             'pnlDataUsageClients'  : {
@@ -143,71 +149,113 @@ Ext.define('Rd.controller.cDataUsage', {
         cmb.getStore().loadData([rec],false);
         cmb.setValue(r_id);
     },
+    getSplitBy: function(){
+        var me      = this;
+        var pnl     = me.getPnlDataUsage();
+        var parts   = [];
+        if(pnl.down('#cbSplitMac').getValue())   { parts.push('mac'); }
+        if(pnl.down('#cbSplitNasid').getValue()) { parts.push('nasid'); }
+        return parts.join(',');
+    },
     fetchDataUsage: function(){
         var me = this;
-        
+
         me.getPnlDataUsage().setLoading(true);
         Ext.Ajax.request({
                 url: me.getUrlUsageForRealm(),
                 params: {
                     type    : me.getType(),
-                    username: me.getUsername()
+                    username: me.getUsername(),
+                    split_by: me.getSplitBy()
                 },
                 method: 'GET',
                 success: function(response){
                     var jsonData = Ext.JSON.decode(response.responseText);
 
                     me.getPnlDataUsage().setLoading(false);
-                    
-                    if(jsonData.success){    
+
+                    if(jsonData.success){
                         console.log(jsonData);
                         me.paintDataUsage(jsonData.data);
                     }else{
 
-                      
+
                     }
                 }
             });
     },
     paintDataUsage: function(data){
-        var me          = this;    
+        var me          = this;
+        var splitMac    = me.getPnlDataUsage().down('#cbSplitMac').getValue();
+        var splitNasid  = me.getPnlDataUsage().down('#cbSplitNasid').getValue();
+
         var totalDay    = me.getPnlDataUsageDay().down('#dailyTotal');
         var totalWeek   = me.getPnlDataUsageWeek().down('#weeklyTotal');
         var totalMonth  = me.getPnlDataUsageMonth().down('#monthlyTotal');
-        
-        data.daily.totals.data_in = Ext.ux.bytesToHuman(data.daily.totals.data_in);
-        data.daily.totals.data_out = Ext.ux.bytesToHuman(data.daily.totals.data_out);
+
+        data.daily.totals.data_in    = Ext.ux.bytesToHuman(data.daily.totals.data_in);
+        data.daily.totals.data_out   = Ext.ux.bytesToHuman(data.daily.totals.data_out);
         data.daily.totals.data_total = Ext.ux.bytesToHuman(data.daily.totals.data_total);
-        
         totalDay.setData(data.daily.totals);
-        
-        data.weekly.totals.data_in      = Ext.ux.bytesToHuman(data.weekly.totals.data_in);
-        data.weekly.totals.data_out     = Ext.ux.bytesToHuman(data.weekly.totals.data_out);
-        data.weekly.totals.data_total   = Ext.ux.bytesToHuman(data.weekly.totals.data_total);
-        
+
+        data.weekly.totals.data_in    = Ext.ux.bytesToHuman(data.weekly.totals.data_in);
+        data.weekly.totals.data_out   = Ext.ux.bytesToHuman(data.weekly.totals.data_out);
+        data.weekly.totals.data_total = Ext.ux.bytesToHuman(data.weekly.totals.data_total);
         totalWeek.setData(data.weekly.totals);
-        
-        data.monthly.totals.data_in     = Ext.ux.bytesToHuman(data.monthly.totals.data_in);
-        data.monthly.totals.data_out    = Ext.ux.bytesToHuman(data.monthly.totals.data_out);
-        data.monthly.totals.data_total  = Ext.ux.bytesToHuman(data.monthly.totals.data_total);
-        
+
+        data.monthly.totals.data_in    = Ext.ux.bytesToHuman(data.monthly.totals.data_in);
+        data.monthly.totals.data_out   = Ext.ux.bytesToHuman(data.monthly.totals.data_out);
+        data.monthly.totals.data_total = Ext.ux.bytesToHuman(data.monthly.totals.data_total);
         totalMonth.setData(data.monthly.totals);
-          
+
         Ext.data.StoreManager.lookup('dayStore').setData(data.daily.top_ten);
         Ext.data.StoreManager.lookup('activeStore').setData(data.daily.active_sessions);
         me.getPnlDataUsageDay().down('cartesian').getStore().setData(data.daily.graph.items);
-        
+
         Ext.data.StoreManager.lookup('weekStore').setData(data.weekly.top_ten);
         me.getPnlDataUsageWeek().down('cartesian').getStore().setData(data.weekly.graph.items);
-        
+
         Ext.data.StoreManager.lookup('monthStore').setData(data.monthly.top_ten);
         me.getPnlDataUsageMonth().down('cartesian').getStore().setData(data.monthly.graph.items);
-        
+
+        // update grid columns and pie tooltips based on split_by state
+        me._applySplitView(splitMac, splitNasid);
+
         if(data.user_detail != undefined){
-            me.paintUserDetail(data.user_detail); 
+            me.paintUserDetail(data.user_detail);
         }else{
-            me.hideUserDetail();   
-        }     
+            me.hideUserDetail();
+        }
+    },
+    _applySplitView: function(splitMac, splitNasid){
+        var me      = this;
+        var panels  = [
+            me.getPnlDataUsageDay(),
+            me.getPnlDataUsageWeek(),
+            me.getPnlDataUsageMonth()
+        ];
+
+        Ext.Array.each(panels, function(pnl){
+            var grid    = pnl.down('grid');
+            var colMac   = grid.down('#colMac');
+            var colNasid = grid.down('#colNasid');
+            if(colMac)   { colMac.setHidden(!splitMac); }
+            if(colNasid) { colNasid.setHidden(!splitNasid); }
+
+            var polar   = pnl.down('polar');
+            if(polar){
+                polar.getSeries()[0].setTooltip({
+                    trackMouse: true,
+                    renderer: function(tooltip, record){
+                        var html = '<h2>' + record.get('username') + '</h2>';
+                        if(splitMac)   { html += '<h3>MAC: ' + record.get('mac') + '</h3>'; }
+                        if(splitNasid) { html += '<h3>NAS: ' + record.get('nasid') + '</h3>'; }
+                        html += '<h4>' + Ext.ux.bytesToHuman(record.get('data_total')) + '</h4>';
+                        tooltip.setHtml(html);
+                    }
+                });
+            }
+        });
     },
     paintUserDetail: function(user_detail){
         var me          = this; 

@@ -44,8 +44,27 @@ Ext.define('Rd.view.dataUsage.pnlDataUsage', {
                         hidden  : true
                     },
                     '|',
-                    { 
-                        xtype       : 'button', 
+                    {
+                        xtype       : 'tbtext',
+                        text        : 'Split per:'
+                    },
+                    {
+                        xtype       : 'checkbox',
+                        boxLabel    : 'MAC',
+                        itemId      : 'cbSplitMac',
+                        checked     : false,
+                        margin      : '0 5 0 0'
+                    },
+                    {
+                        xtype       : 'checkbox',
+                        boxLabel    : 'NAS Id',
+                        itemId      : 'cbSplitNasid',
+                        checked     : false,
+                        margin      : '0 10 0 0'
+                    },
+                    '|',
+                    {
+                        xtype       : 'button',
                         glyph       : Rd.config.icnHourStart,
                         text        : 'Today',
                         listeners   : {

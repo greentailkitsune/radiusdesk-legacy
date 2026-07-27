@@ -17,10 +17,11 @@ Ext.define('Rd.view.dataUsage.pnlDataUsageDay', {
         var p       = 5;
         Ext.create('Ext.data.Store', {
             storeId : 'dayStore',
-            fields  :[ 
+            fields  :[
                 {name: 'id',            type: 'int'},
                 {name: 'username',      type: 'string'},
                 {name: 'mac',           type: 'string'},
+                {name: 'nasid',         type: 'string'},
                 {name: 'data_in',       type: 'int'},
                 {name: 'data_out',      type: 'int'},
                 {name: 'data_total',    type: 'int'}
@@ -131,19 +132,20 @@ Ext.define('Rd.view.dataUsage.pnlDataUsageDay', {
                         emptyText: 'No Users for Today',
                         columns: [
                             { xtype: 'rownumberer'},
-                            { text: 'Username',  dataIndex: 'username', flex: 1},
-                            { text: 'MAC Address',  dataIndex: 'mac', flex: 1, hidden: true},
+                            { text: 'Username',    dataIndex: 'username', flex: 1},
+                            { text: 'MAC Address', dataIndex: 'mac',   flex: 1, hidden: true, itemId: 'colMac'},
+                            { text: 'NAS Id',      dataIndex: 'nasid', flex: 1, hidden: true, itemId: 'colNasid'},
                             { text: 'Data In',   dataIndex: 'data_in',  hidden: true, renderer: function(value){
-                                    return Ext.ux.bytesToHuman(value)              
-                                } 
+                                    return Ext.ux.bytesToHuman(value)
+                                }
                             },
                             { text: 'Data Out',  dataIndex: 'data_out', hidden: true,renderer: function(value){
-                                    return Ext.ux.bytesToHuman(value)              
-                                } 
+                                    return Ext.ux.bytesToHuman(value)
+                                }
                             },
                             { text: 'Data Total',dataIndex: 'data_total',tdCls: 'gridMain',renderer: function(value){
-                                    return Ext.ux.bytesToHuman(value)              
-                                } 
+                                    return Ext.ux.bytesToHuman(value)
+                                }
                             }
                         ],
                         flex: 1
