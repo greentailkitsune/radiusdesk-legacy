@@ -54,16 +54,22 @@ cake3/rd_cake/webroot/files/imagecache/*
 # ============================================================
 # ExtJS frontend (rd/) — Sencha Cmd generated artifacts
 # ============================================================
-rd/build/
-rd/bootstrap.js
-rd/bootstrap.json
-rd/bootstrap.jsonp
-rd/bootstrap.css
-rd/.sencha/app/codegen.json
+
+#rd/build/
+#rd/bootstrap.js
+#rd/bootstrap.json
+#rd/bootstrap.jsonp
+#rd/bootstrap.css
+#rd/.sencha/app/codegen.json
 
 # ============================================================
 # Логи, OS-сміття
 # ============================================================
 *.log
 .DS_Store
+.bash_history
 Thumbs.db
+.local/
+.npm/
+.cache/
+.config/
