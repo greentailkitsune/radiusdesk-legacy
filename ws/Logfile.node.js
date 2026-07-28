@@ -1,4 +1,4 @@
-require('dotenv').config({ path: require('path').resolve(__dirname, '../.env') });
+require('dotenv').config({ path: require('path').resolve(__dirname, '../.env'), override: true });
 //NodeJS.22
 const http = require('http');
 const https = require('https'); // Added for SSL support
@@ -16,7 +16,7 @@ const DB_PASS = process.env.DB_PASS || "dppassword";
 const DB_NAME = process.env.DB_NAME || "dbname";
 
 // SSL Settings
-const SSL_ENABLED = process.env.SSL || false;
+const SSL_ENABLED = process.env.SSL === 'true' || process.env.SSL === true;
 const SSL_KEY_PATH = process.env.SSL_KEY_PATH || '/etc/ssl/private/server.key';
 const SSL_CERT_PATH = process.env.SSL_CERT_PATH || '/etc/ssl/certs/server.crt';
 
