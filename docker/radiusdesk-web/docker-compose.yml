@@ -1,0 +1,43 @@
+services:
+
+# radiusdesk image
+  radiusdesk-legacy:
+    image: radiusdesk-legacy
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: radiusdesk-legacy
+
+    environment:
+      - OWNER_USER=www-data
+      - NEW_UID=1000
+      - NEW_GID=1000
+#      - PHP_INI_SCAN_DIR=:/p/gd
+#      - PHP.cgi.fix_pathinfo=1
+#      - PHP_SELF=/index.php
+#      - PHP_INI_SCAN_DIR=:/p/sqlite3
+
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./config/cron/rd_crond:/etc/cron.d/rd_crond:ro
+      - ./config/nginx/http.conf:/etc/nginx/sites-available/default:ro
+      - ./config/nginx/crt:/etc/nginx/crt:ro
+      - ./data/autorun:/usr/local/bin/autorun
+      - ./www:/var/www
+
+
+    restart: always
+
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8000:8000"
+      - "9001:9001"
+      - "1812:1812/udp"
+      - "1813:1813/udp"
+
+networks:
+  default:
+    name: br-radiusdesk
+    external: true
+
