@@ -71,6 +71,10 @@ Ext.define('Rd.controller.cDebug', {
             return;
         }
         me.inited = true;
+        var dd = me.application.getDashboardData();
+        if (dd && dd.wsPort) {
+            me.setPortWebSocket(dd.wsPort);
+        }
         me.control({
             'pnlViewDebug #clear': {
                 click:      me.clear

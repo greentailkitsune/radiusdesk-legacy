@@ -115,6 +115,10 @@ Ext.define('Rd.controller.cLogViewer', {
             return;
         }
         me.inited = true;
+        var dd = me.application.getDashboardData();
+        if (dd && dd.wsPort) {
+            me.setPortWebSocket(dd.wsPort);
+        }
         me.control({
             '#pnlViewFile #clear': {
                 click:      me.clear

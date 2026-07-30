@@ -392,7 +392,8 @@ class DashboardController extends AppController{
             'tabs'          =>  $tabs,
             'data_usage'    => array('realm_id' => $this->realm_id, 'realm_name' => $this->realm_name),
             'user'          =>  array('id' => $id, 'username' => $username,'group' => $group,'cls' => $cls),
-            'white_label'   => $white_label
+            'white_label'   => $white_label,
+            'wsPort'        =>  getenv('WSPORT')
         );
         
     }
