@@ -217,7 +217,7 @@
             "bundle": true
         },
         {
-            "path": "resources/js/singletons.js"
+            "path": "resources/js/singletons-loader.php"
         },
         {
             "path": "resources/js/jit-yc.js"

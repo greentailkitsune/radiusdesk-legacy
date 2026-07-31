@@ -139,7 +139,7 @@ class DashboardController extends AppController{
             '_serialize' => array('items','success')
         ));
     }
-    
+
      public function utilitiesItems(){       
         $data = array(
             array(
@@ -202,7 +202,11 @@ class DashboardController extends AppController{
         $data['show_data_usage']        = 'show_data_usage';
         $data['show_recent_failures']   = 'show_recent_failures';
         $data['compact_view']           = 'compact_view';
-        
+
+        // Load saved interface language
+        $q_lang = $this->UserSettings->find()->where(['user_id' => $user_id, 'name' => 'language'])->first();
+        $data['language'] = $q_lang ? $q_lang->value : '4_4';
+
         $check_items = array(
 		    'show_data_usage',
 		    'show_recent_failures',
@@ -278,7 +282,19 @@ class DashboardController extends AppController{
             $s->name    = 'realm_id';
             $s->value   = $this->request->data['realm_id'];
             $this->UserSettings->save($s);
-		    
+
+            // Save interface language and set cookie for singletons-js.js
+            if (isset($this->request->data['language'])) {
+                $lang_val = $this->request->data['language'];
+                $this->UserSettings->deleteAll(['UserSetting.user_id' => $user_id, 'UserSetting.name' => 'language']);
+                $sl = $this->UserSettings->newEntity();
+                $sl->user_id = $user_id;
+                $sl->name    = 'language';
+                $sl->value   = $lang_val;
+                $this->UserSettings->save($sl);
+                setcookie('rd_language', $lang_val, time() + (86400 * 365), '/');
+            }
+
             foreach($check_items as $i){
                 if(isset($this->request->data[$i])){
                     $this->request->data[$i] = 1;

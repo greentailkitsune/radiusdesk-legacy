@@ -19,8 +19,8 @@ Ext.define('Rd.controller.cDashboard', {
  
     ],
     stores: [
-    
-    ], 
+        'sLanguages'
+    ],
     refs: [
         {   ref: 'viewP',           selector: 'viewP',          xtype: 'viewP',    autoCreate: true},
         {   ref: 'pnlDashboard',    selector: 'pnlDashboard',   xtype: 'pnlDashboard' }
@@ -241,18 +241,29 @@ Ext.define('Rd.controller.cDashboard', {
         me.application.runAction('cLogin','Exit');
     },
     loadSettings: function(win){
-        var me      = this; 
-        var form    = win.down('form'); 
+        var me      = this;
+        var form    = win.down('form');
         form.load({
-            url         :me.getUrlViewSettings(), 
+            url         :me.getUrlViewSettings(),
             method      :'GET',
             success     : function(a,b,c){
                 var cmb     = form.down("cmbRealm");
                 var rec     = Ext.create('Rd.model.mRealm', {name: b.result.data.realm_name, id: b.result.data.realm_id});
                 cmb.getStore().loadData([rec],false);
-                cmb.setValue(b.result.data.realm_id);  
+                cmb.setValue(b.result.data.realm_id);
+
+                // Set language combo after store is loaded
+                var cmbLang = form.down('#cmbSettingsLanguage');
+                if (cmbLang && b.result.data.language) {
+                    cmbLang.getStore().on('load', function() {
+                        cmbLang.setValue(b.result.data.language);
+                    }, cmbLang, {single: true});
+                    if (cmbLang.getStore().isLoaded()) {
+                        cmbLang.setValue(b.result.data.language);
+                    }
+                }
             }
-        });    
+        });
     },
     onSettings: function(b){
         var me = this;
@@ -278,6 +289,8 @@ Ext.define('Rd.controller.cDashboard', {
                     Ext.ux.Constants.clsInfo,
                     Ext.ux.Constants.msgInfo
                 );
+                // Reload page so new singletons.js (with chosen language) takes effect
+                window.location.reload();
             },
             failure: Ext.ux.formFail
         });

@@ -191,13 +191,86 @@ $config['whitelabel']['imgFile']    = 'logo.png';
 $config['whitelabel']['fName']      = 'RADIUSdesk';
 
 //=== Language List =====
-$config['Admin']['i18n'][0]     = array(    
+// id format: {country_id}_{language_id} (matches countries/languages tables in DB)
+$config['Admin']['i18n'][0] = array(
+    'id'        => '23_5',
+    'country'   => 'Ukraine',
+    'language'  => 'Ukrainian',
+    'text'      => 'Ukraine -> Ukrainian',
+    'rtl'       => false,
+    'icon_file' => '/cake3/rd_cake/img/flags/UA.png',
+    'active'    => true
+);
+$config['Admin']['i18n'][1] = array(
     'id'        => '4_4',
     'country'   => 'United Kingdom',
     'language'  => 'English',
-    'text'      =>	'United Kingdom -> English',
+    'text'      => 'United Kingdom -> English',
     'rtl'       => false,
-    'icon_file' =>	'/cake3/rd_cake/img/flags/GB.png',  
+    'icon_file' => '/cake3/rd_cake/img/flags/GB.png',
+    'active'    => true
+);
+$config['Admin']['i18n'][2] = array(
+    'id'        => '22_6',
+    'country'   => 'Russia',
+    'language'  => 'Russian',
+    'text'      => 'Russia -> Russian',
+    'rtl'       => false,
+    'icon_file' => '/cake3/rd_cake/img/flags/RU.png',
+    'active'    => true
+);
+$config['Admin']['i18n'][3] = array(
+    'id'        => '24_7',
+    'country'   => 'Germany',
+    'language'  => 'German',
+    'text'      => 'Germany -> German',
+    'rtl'       => false,
+    'icon_file' => '/cake3/rd_cake/img/flags/DE.png',
+    'active'    => true
+);
+$config['Admin']['i18n'][4] = array(
+    'id'        => '25_8',
+    'country'   => 'Poland',
+    'language'  => 'Polish',
+    'text'      => 'Poland -> Polish',
+    'rtl'       => false,
+    'icon_file' => '/cake3/rd_cake/img/flags/PL.png',
+    'active'    => true
+);
+$config['Admin']['i18n'][5] = array(
+    'id'        => '26_9',
+    'country'   => 'France',
+    'language'  => 'French',
+    'text'      => 'France -> French',
+    'rtl'       => false,
+    'icon_file' => '/cake3/rd_cake/img/flags/FR.png',
+    'active'    => true
+);
+$config['Admin']['i18n'][6] = array(
+    'id'        => '27_10',
+    'country'   => 'Italy',
+    'language'  => 'Italian',
+    'text'      => 'Italy -> Italian',
+    'rtl'       => false,
+    'icon_file' => '/cake3/rd_cake/img/flags/IT.png',
+    'active'    => true
+);
+$config['Admin']['i18n'][7] = array(
+    'id'        => '20_11',
+    'country'   => 'Spain',
+    'language'  => 'Spanish',
+    'text'      => 'Spain -> Spanish',
+    'rtl'       => false,
+    'icon_file' => '/cake3/rd_cake/img/flags/ES.png',
+    'active'    => true
+);
+$config['Admin']['i18n'][8] = array(
+    'id'        => '5_12',
+    'country'   => 'South Africa',
+    'language'  => 'Afrikaans',
+    'text'      => 'South Africa -> Afrikaans',
+    'rtl'       => false,
+    'icon_file' => '/cake3/rd_cake/img/flags/ZA.png',
     'active'    => true
 );
 

@@ -685,7 +685,7 @@ CREATE TABLE `countries` (
 
 LOCK TABLES `countries` WRITE;
 /*!40000 ALTER TABLE `countries` DISABLE KEYS */;
-INSERT INTO `countries` VALUES (4,'United Kingdom','GB','/cake2/rd_cake/webroot/img/flags/GB.png','2012-10-05 04:55:12','2012-11-23 21:15:38'),(5,'South Africa','ZA','/cake2/rd_cake/webroot/img/flags/ZA.png','2012-10-07 04:30:48','2012-10-07 04:30:48'),(18,'Iran','IR','/cake2/rd_cake/webroot/img/flags/IR.png','2013-01-01 15:27:17','2013-01-01 15:27:17'),(19,'Portugal','PT','/cake2/rd_cake/webroot/img/flags/PT.png','2014-02-11 14:33:37','2014-02-11 14:33:37'),(20,'Spain','ES','/cake2/rd_cake/webroot/img/flags/ES.png','2014-02-20 22:23:55','2014-02-20 22:23:55'),(21,'Nicaragua','NI','/cake2/rd_cake/webroot/img/flags/NI.png','2014-02-21 15:20:32','2014-02-21 15:20:32'),(22,'Russia','RU','/cake2/rd_cake/webroot/img/flags/RU.png','2014-02-24 09:20:42','2014-02-24 09:20:42');
+INSERT INTO `countries` VALUES (4,'United Kingdom','GB','/cake3/rd_cake/img/flags/GB.png','2012-10-05 04:55:12','2012-11-23 21:15:38'),(5,'South Africa','ZA','/cake3/rd_cake/img/flags/ZA.png','2012-10-07 04:30:48','2012-10-07 04:30:48'),(18,'Iran','IR','/cake2/rd_cake/webroot/img/flags/IR.png','2013-01-01 15:27:17','2013-01-01 15:27:17'),(19,'Portugal','PT','/cake2/rd_cake/webroot/img/flags/PT.png','2014-02-11 14:33:37','2014-02-11 14:33:37'),(20,'Spain','ES','/cake3/rd_cake/img/flags/ES.png','2014-02-20 22:23:55','2014-02-20 22:23:55'),(21,'Nicaragua','NI','/cake2/rd_cake/webroot/img/flags/NI.png','2014-02-21 15:20:32','2014-02-21 15:20:32'),(22,'Russia','RU','/cake3/rd_cake/img/flags/RU.png','2014-02-24 09:20:42','2014-02-24 09:20:42'),(23,'Ukraine','UA','/cake3/rd_cake/img/flags/UA.png','2025-01-01 00:00:00','2025-01-01 00:00:00'),(24,'Germany','DE','/cake3/rd_cake/img/flags/DE.png','2025-01-01 00:00:00','2025-01-01 00:00:00'),(25,'Poland','PL','/cake3/rd_cake/img/flags/PL.png','2025-01-01 00:00:00','2025-01-01 00:00:00'),(26,'France','FR','/cake3/rd_cake/img/flags/FR.png','2025-01-01 00:00:00','2025-01-01 00:00:00'),(27,'Italy','IT','/cake3/rd_cake/img/flags/IT.png','2025-01-01 00:00:00','2025-01-01 00:00:00');
 /*!40000 ALTER TABLE `countries` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1234,7 +1234,7 @@ CREATE TABLE `languages` (
 
 LOCK TABLES `languages` WRITE;
 /*!40000 ALTER TABLE `languages` DISABLE KEYS */;
-INSERT INTO `languages` VALUES (4,'English','en',0,'2012-10-05 04:55:28','2012-10-06 07:58:26');
+INSERT INTO `languages` VALUES (4,'English','en',0,'2012-10-05 04:55:28','2012-10-06 07:58:26'),(5,'Ukrainian','uk',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(6,'Russian','ru',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(7,'German','de',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(8,'Polish','pl',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(9,'French','fr',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(10,'Italian','it',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(11,'Spanish','es',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(12,'Afrikaans','af',0,'2025-01-01 00:00:00','2025-01-01 00:00:00');
 /*!40000 ALTER TABLE `languages` ENABLE KEYS */;
 UNLOCK TABLES;
 

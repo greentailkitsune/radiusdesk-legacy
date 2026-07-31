@@ -200,7 +200,7 @@ div.webix_item_tab, .webix_item_tab .webix_icon {
 
 .webix_icon.fa-it_IT:before{
     content:""; /*removes FontAwesome icon */
-    background-image: url("flags/it_I.png");
+    background-image: url("flags/it_IT.png");
     width:28px;
     height:28px;
     display:block;
@@ -214,9 +214,33 @@ div.webix_item_tab, .webix_item_tab .webix_icon {
     display:block;
 }
 
-.webix_icon.fa-de_GE:before{
+.webix_icon.fa-de_DE:before{
     content:""; /*removes FontAwesome icon */
-    background-image: url("flags/de_GE.png");
+    background-image: url("flags/de_DE.png");
+    width:28px;
+    height:28px;
+    display:block;
+}
+
+.webix_icon.fa-uk_UA:before{
+    content:""; /*removes FontAwesome icon */
+    background-image: url("flags/uk_UA.png");
+    width:28px;
+    height:28px;
+    display:block;
+}
+
+.webix_icon.fa-ru_RU:before{
+    content:""; /*removes FontAwesome icon */
+    background-image: url("flags/ru_RU.png");
+    width:28px;
+    height:28px;
+    display:block;
+}
+
+.webix_icon.fa-pl_PL:before{
+    content:""; /*removes FontAwesome icon */
+    background-image: url("flags/pl_PL.png");
     width:28px;
     height:28px;
     display:block;

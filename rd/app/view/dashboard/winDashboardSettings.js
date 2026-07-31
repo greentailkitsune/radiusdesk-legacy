@@ -5,10 +5,11 @@ Ext.define('Rd.view.dashboard.winDashboardSettings', {
     layout  : 'fit',
     autoShow: false,
     width   : 350,
-    height  : 300,
+    height  : 370,
     glyph   : Rd.config.icnSpanner,
     requires: [
-        'Rd.view.components.cmbRealm'
+        'Rd.view.components.cmbRealm',
+        'Rd.view.components.vCmbLanguages'
     ],
     initComponent: function() {
         var me      = this;
@@ -32,6 +33,12 @@ Ext.define('Rd.view.dashboard.winDashboardSettings', {
                 items: [
                     {
                         xtype   : 'cmbRealm'
+                    },
+                    {
+                        xtype       : 'cmbLanguages',
+                        fieldLabel  : i18n('sChoose_a_language'),
+                        name        : 'language',
+                        itemId      : 'cmbSettingsLanguage'
                     },
                     {
                         xtype       : 'checkbox',      

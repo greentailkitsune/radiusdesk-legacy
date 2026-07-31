@@ -221,13 +221,15 @@ $config['DynamicLogin']['theme']['Woodgreen Red Grey'] = array(
 
 $config['DynamicLogin']['ruckus']['northbound']['password'] = 'stayoutnow123!';
 
-$config['DynamicLogin']['i18n'][0]     = array('name' => 'Ukrainian',   'id' => 'ukr_UA',   'active' => true);
+$config['DynamicLogin']['i18n'][0]     = array('name' => 'Ukrainian',   'id' => 'uk_UA',   'active' => true);
 $config['DynamicLogin']['i18n'][1]     = array('name' => 'Russian',     'id' => 'ru_RU',   'active' => true);
 $config['DynamicLogin']['i18n'][2]     = array('name' => 'English',     'id' => 'en_GB',   'active' => true);
-$config['DynamicLogin']['i18n'][5]     = array('name' => 'French',      'id' => 'fr_FR',   'active' => false);
-$config['DynamicLogin']['i18n'][6]     = array('name' => 'Italian',     'id' => 'it_IT',   'active' => false);
-$config['DynamicLogin']['i18n'][3]     = array('name' => 'Spanish',     'id' => 'es_ES',   'active' => false);
-$config['DynamicLogin']['i18n'][4]     = array('name' => 'Afrikaans',   'id' => 'af_ZA',   'active' => false);
+$config['DynamicLogin']['i18n'][3]     = array('name' => 'Spanish',     'id' => 'es_ES',   'active' => true);
+$config['DynamicLogin']['i18n'][4]     = array('name' => 'Afrikaans',   'id' => 'af_ZA',   'active' => true);
+$config['DynamicLogin']['i18n'][5]     = array('name' => 'French',      'id' => 'fr_FR',   'active' => true);
+$config['DynamicLogin']['i18n'][6]     = array('name' => 'Italian',     'id' => 'it_IT',   'active' => true);
+$config['DynamicLogin']['i18n'][7]     = array('name' => 'Polish',      'id' => 'pl_PL',   'active' => true);
+$config['DynamicLogin']['i18n'][8]     = array('name' => 'German',      'id' => 'de_DE',   'active' => true);
 
 return $config;
 
