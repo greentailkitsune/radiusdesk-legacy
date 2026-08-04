@@ -282,8 +282,16 @@ Type::build('datetime')
 /*
  * Only try to load DebugKit in development mode
  * Debug Kit should not be installed on a production system
+ *
+ * ВИМКНЕНО: DebugKit не завантажується. Причина — фронтенд RADIUSdesk (ExtJS)
+ * працює через JSON-endpoint'и, тож HTML-тулбар DebugKit ніде показати, а на
+ * не-локальному домені (rdtest.example.com, TLD 'com') DebugKit усе одно сам
+ * себе вимикає й пише Warning у error.log на КОЖЕН запит (засмічував лог).
+ * debug лишається true — детальні сторінки помилок і трейси в браузері працюють.
+ * Щоб повернути тулбар: розкоментувати блок нижче + за потреби
+ * Configure::write('DebugKit.forceEnable', fn() => env('HTTP_HOST') === 'rdtest.example.com');
  */
-if (Configure::read('debug')) {
-    Plugin::load('DebugKit', ['bootstrap' => true]);
-}
+//if (Configure::read('debug')) {
+//    Plugin::load('DebugKit', ['bootstrap' => true]);
+//}
 
