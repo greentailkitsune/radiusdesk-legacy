@@ -1,14 +1,13 @@
-/*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19  Distrib 10.5.29-MariaDB, for debian-linux-gnu (x86_64)
+-- MySQL dump 10.13  Distrib 8.4.11, for Linux (x86_64)
 --
 -- Host: localhost    Database: rd
 -- ------------------------------------------------------
--- Server version	10.5.29-MariaDB-ubu2004
+-- Server version	8.4.11
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
+/*!50503 SET NAMES utf8mb4 */;
 /*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
 /*!40103 SET TIME_ZONE='+00:00' */;
 /*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
@@ -17,27 +16,19 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
--- Current Database: `rd`
---
-
-CREATE DATABASE /*!32312 IF NOT EXISTS*/ `rd` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
-
-USE `rd`;
-
---
 -- Table structure for table `acl_phinxlog`
 --
 
 DROP TABLE IF EXISTS `acl_phinxlog`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `acl_phinxlog` (
-  `version` bigint(20) NOT NULL,
+  `version` bigint NOT NULL,
   `migration_name` varchar(100) DEFAULT NULL,
-  `start_time` timestamp NOT NULL DEFAULT current_timestamp(),
-  `end_time` timestamp NOT NULL DEFAULT current_timestamp(),
+  `start_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `end_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`version`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -55,18 +46,18 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `acos`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `acos` (
-  `id` int(10) NOT NULL AUTO_INCREMENT,
-  `parent_id` int(10) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `parent_id` int DEFAULT NULL,
   `model` varchar(255) DEFAULT NULL,
-  `foreign_key` int(10) DEFAULT NULL,
+  `foreign_key` int DEFAULT NULL,
   `alias` varchar(255) DEFAULT NULL,
   `comment` varchar(255) DEFAULT NULL,
-  `lft` int(10) DEFAULT NULL,
-  `rght` int(10) DEFAULT NULL,
+  `lft` int DEFAULT NULL,
+  `rght` int DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=450 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=450 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -85,17 +76,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `actions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `actions` (
-  `id` int(10) NOT NULL AUTO_INCREMENT,
-  `na_id` int(10) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `na_id` int NOT NULL,
   `action` enum('execute') DEFAULT 'execute',
   `command` varchar(500) DEFAULT '',
   `status` enum('awaiting','fetched','replied') DEFAULT 'awaiting',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -113,17 +104,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_actions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_actions` (
-  `id` int(10) NOT NULL AUTO_INCREMENT,
-  `ap_id` int(10) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_id` int NOT NULL,
   `action` enum('execute') DEFAULT 'execute',
   `command` varchar(500) DEFAULT '',
   `status` enum('awaiting','fetched','replied') DEFAULT 'awaiting',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -141,12 +132,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_loads`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_loads` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_id` int(11) DEFAULT NULL,
-  `mem_total` int(11) DEFAULT NULL,
-  `mem_free` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_id` int DEFAULT NULL,
+  `mem_total` int DEFAULT NULL,
+  `mem_free` int DEFAULT NULL,
   `uptime` varchar(255) DEFAULT NULL,
   `system_time` varchar(255) NOT NULL,
   `load_1` float(2,2) NOT NULL,
@@ -155,7 +146,7 @@ CREATE TABLE `ap_loads` (
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -173,27 +164,27 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_profile_entries`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_profile_entries` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_profile_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_profile_id` int DEFAULT NULL,
   `name` varchar(128) NOT NULL,
-  `hidden` tinyint(1) NOT NULL DEFAULT 0,
-  `isolate` tinyint(1) NOT NULL DEFAULT 0,
+  `hidden` tinyint(1) NOT NULL DEFAULT '0',
+  `isolate` tinyint(1) NOT NULL DEFAULT '0',
   `encryption` enum('none','wep','psk','psk2','wpa','wpa2') DEFAULT 'none',
   `special_key` varchar(100) NOT NULL DEFAULT '',
   `auth_server` varchar(255) NOT NULL DEFAULT '',
   `auth_secret` varchar(255) NOT NULL DEFAULT '',
-  `dynamic_vlan` tinyint(1) NOT NULL DEFAULT 0,
+  `dynamic_vlan` tinyint(1) NOT NULL DEFAULT '0',
   `frequency_band` enum('both','two','five') DEFAULT 'both',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `chk_maxassoc` tinyint(1) NOT NULL DEFAULT 0,
-  `maxassoc` int(6) DEFAULT 100,
+  `chk_maxassoc` tinyint(1) NOT NULL DEFAULT '0',
+  `maxassoc` int DEFAULT '100',
   `macfilter` enum('disable','allow','deny') DEFAULT 'disable',
-  `permanent_user_id` int(11) NOT NULL,
+  `permanent_user_id` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -212,15 +203,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_profile_exit_ap_profile_entries`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_profile_exit_ap_profile_entries` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_profile_exit_id` int(11) NOT NULL,
-  `ap_profile_entry_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_profile_exit_id` int NOT NULL,
+  `ap_profile_entry_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=80 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=80 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -239,10 +230,10 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_profile_exit_captive_portals`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_profile_exit_captive_portals` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_profile_exit_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_profile_exit_id` int NOT NULL,
   `radius_1` varchar(128) NOT NULL,
   `radius_2` varchar(128) NOT NULL DEFAULT '',
   `radius_secret` varchar(128) NOT NULL,
@@ -250,25 +241,25 @@ CREATE TABLE `ap_profile_exit_captive_portals` (
   `uam_url` varchar(255) NOT NULL,
   `uam_secret` varchar(255) NOT NULL,
   `walled_garden` varchar(255) NOT NULL,
-  `swap_octets` tinyint(1) NOT NULL DEFAULT 0,
+  `swap_octets` tinyint(1) NOT NULL DEFAULT '0',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `mac_auth` tinyint(1) NOT NULL DEFAULT 0,
-  `proxy_enable` tinyint(1) NOT NULL DEFAULT 0,
+  `mac_auth` tinyint(1) NOT NULL DEFAULT '0',
+  `proxy_enable` tinyint(1) NOT NULL DEFAULT '0',
   `proxy_ip` varchar(128) NOT NULL DEFAULT '',
-  `proxy_port` int(11) NOT NULL DEFAULT 3128,
+  `proxy_port` int NOT NULL DEFAULT '3128',
   `proxy_auth_username` varchar(128) NOT NULL DEFAULT '',
   `proxy_auth_password` varchar(128) NOT NULL DEFAULT '',
   `coova_optional` varchar(255) NOT NULL DEFAULT '',
-  `dns_manual` tinyint(1) NOT NULL DEFAULT 0,
+  `dns_manual` tinyint(1) NOT NULL DEFAULT '0',
   `dns1` varchar(128) NOT NULL DEFAULT '',
   `dns2` varchar(128) NOT NULL DEFAULT '',
-  `uamanydns` tinyint(1) NOT NULL DEFAULT 0,
-  `dnsparanoia` tinyint(1) NOT NULL DEFAULT 0,
-  `dnsdesk` tinyint(1) NOT NULL DEFAULT 0,
-  `ap_profile_exit_upstream_id` int(11) DEFAULT NULL,
+  `uamanydns` tinyint(1) NOT NULL DEFAULT '0',
+  `dnsparanoia` tinyint(1) NOT NULL DEFAULT '0',
+  `dnsdesk` tinyint(1) NOT NULL DEFAULT '0',
+  `ap_profile_exit_upstream_id` int DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -287,19 +278,19 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_profile_exits`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_profile_exits` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_profile_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_profile_id` int DEFAULT NULL,
   `type` enum('bridge','tagged_bridge','nat','captive_portal','openvpn_bridge','tagged_bridge_l3') DEFAULT NULL,
-  `vlan` int(4) DEFAULT NULL,
-  `auto_dynamic_client` tinyint(1) NOT NULL DEFAULT 0,
+  `vlan` int DEFAULT NULL,
+  `auto_dynamic_client` tinyint(1) NOT NULL DEFAULT '0',
   `realm_list` varchar(128) NOT NULL DEFAULT '',
-  `auto_login_page` tinyint(1) NOT NULL DEFAULT 0,
-  `dynamic_detail_id` int(11) DEFAULT NULL,
+  `auto_login_page` tinyint(1) NOT NULL DEFAULT '0',
+  `dynamic_detail_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `openvpn_server_id` int(11) DEFAULT NULL,
+  `openvpn_server_id` int DEFAULT NULL,
   `proto` enum('static','dhcp','dhcpv6') DEFAULT 'dhcp',
   `ipaddr` varchar(50) NOT NULL DEFAULT '',
   `netmask` varchar(50) NOT NULL DEFAULT '',
@@ -307,7 +298,7 @@ CREATE TABLE `ap_profile_exits` (
   `dns_1` varchar(50) NOT NULL DEFAULT '',
   `dns_2` varchar(50) NOT NULL DEFAULT '',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -326,15 +317,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_profile_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_profile_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_profile_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_profile_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -352,25 +343,25 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_profile_settings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_profile_settings` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_profile_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_profile_id` int DEFAULT NULL,
   `password` varchar(128) NOT NULL,
-  `heartbeat_interval` int(5) NOT NULL DEFAULT 60,
-  `heartbeat_dead_after` int(5) NOT NULL DEFAULT 600,
+  `heartbeat_interval` int NOT NULL DEFAULT '60',
+  `heartbeat_dead_after` int NOT NULL DEFAULT '600',
   `password_hash` varchar(100) NOT NULL DEFAULT '',
   `tz_name` varchar(128) NOT NULL DEFAULT 'America/New York',
   `tz_value` varchar(128) NOT NULL DEFAULT 'EST5EDT,M3.2.0,M11.1.0',
   `country` varchar(5) NOT NULL DEFAULT 'US',
-  `gw_dhcp_timeout` int(5) NOT NULL DEFAULT 120,
-  `gw_use_previous` tinyint(1) NOT NULL DEFAULT 1,
-  `gw_auto_reboot` tinyint(1) NOT NULL DEFAULT 1,
-  `gw_auto_reboot_time` int(5) NOT NULL DEFAULT 600,
+  `gw_dhcp_timeout` int NOT NULL DEFAULT '120',
+  `gw_use_previous` tinyint(1) NOT NULL DEFAULT '1',
+  `gw_auto_reboot` tinyint(1) NOT NULL DEFAULT '1',
+  `gw_auto_reboot_time` int NOT NULL DEFAULT '600',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -389,16 +380,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_profile_specifics`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_profile_specifics` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_profile_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_profile_id` int NOT NULL,
   `name` varchar(255) NOT NULL,
   `value` varchar(255) NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -416,16 +407,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_profiles`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_profiles` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(128) NOT NULL,
-  `user_id` int(11) DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 0,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -444,36 +435,36 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_stations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_stations` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_id` int(11) DEFAULT NULL,
-  `ap_profile_entry_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_id` int DEFAULT NULL,
+  `ap_profile_entry_id` int DEFAULT NULL,
   `vendor` varchar(255) DEFAULT NULL,
   `mac` varchar(17) NOT NULL,
-  `tx_bytes` bigint(20) NOT NULL,
-  `rx_bytes` bigint(20) NOT NULL,
-  `tx_packets` int(11) NOT NULL,
-  `rx_packets` int(11) NOT NULL,
-  `tx_bitrate` int(11) NOT NULL,
-  `rx_bitrate` int(11) NOT NULL,
+  `tx_bytes` bigint NOT NULL,
+  `rx_bytes` bigint NOT NULL,
+  `tx_packets` int NOT NULL,
+  `rx_packets` int NOT NULL,
+  `tx_bitrate` int NOT NULL,
+  `rx_bitrate` int NOT NULL,
   `tx_extra_info` varchar(255) NOT NULL,
   `rx_extra_info` varchar(255) NOT NULL,
   `authenticated` enum('yes','no') DEFAULT 'no',
   `authorized` enum('yes','no') DEFAULT 'no',
   `tdls_peer` varchar(255) NOT NULL,
   `preamble` enum('long','short') DEFAULT 'long',
-  `tx_failed` int(11) NOT NULL,
-  `inactive_time` int(11) NOT NULL,
+  `tx_failed` int NOT NULL,
+  `inactive_time` int NOT NULL,
   `WMM_WME` enum('yes','no') DEFAULT 'no',
-  `tx_retries` int(11) NOT NULL,
+  `tx_retries` int NOT NULL,
   `MFP` enum('yes','no') DEFAULT 'no',
-  `signal` int(11) NOT NULL,
-  `signal_avg` int(11) NOT NULL,
+  `signal` int NOT NULL,
+  `signal_avg` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -491,17 +482,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_systems`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_systems` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_id` int DEFAULT NULL,
   `name` varchar(255) NOT NULL,
   `value` varchar(255) NOT NULL,
   `group` varchar(255) NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -519,16 +510,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ap_wifi_settings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ap_wifi_settings` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_id` int DEFAULT NULL,
   `name` varchar(50) DEFAULT NULL,
   `value` varchar(255) DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -546,24 +537,24 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `aps`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `aps` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ap_profile_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `ap_profile_id` int DEFAULT NULL,
   `name` varchar(255) NOT NULL,
   `description` varchar(255) NOT NULL,
   `mac` varchar(255) NOT NULL,
   `hardware` varchar(255) DEFAULT NULL,
   `last_contact_from_ip` varchar(255) DEFAULT NULL,
   `last_contact` datetime DEFAULT NULL,
-  `on_public_maps` tinyint(1) NOT NULL DEFAULT 0,
+  `on_public_maps` tinyint(1) NOT NULL DEFAULT '0',
   `lat` double DEFAULT NULL,
   `lon` double DEFAULT NULL,
   `photo_file_name` varchar(128) NOT NULL DEFAULT 'logo.jpg',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -581,17 +572,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `aros`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `aros` (
-  `id` int(10) NOT NULL AUTO_INCREMENT,
-  `parent_id` int(10) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `parent_id` int DEFAULT NULL,
   `model` varchar(255) DEFAULT NULL,
-  `foreign_key` int(10) DEFAULT NULL,
+  `foreign_key` int DEFAULT NULL,
   `alias` varchar(255) DEFAULT NULL,
-  `lft` int(10) DEFAULT NULL,
-  `rght` int(10) DEFAULT NULL,
+  `lft` int DEFAULT NULL,
+  `rght` int DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3269 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3269 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -600,7 +591,7 @@ CREATE TABLE `aros` (
 
 LOCK TABLES `aros` WRITE;
 /*!40000 ALTER TABLE `aros` DISABLE KEYS */;
-INSERT INTO `aros` VALUES (3115,NULL,'Groups',8,NULL,1,4),(3116,NULL,'Groups',9,NULL,5,34),(3117,NULL,'Groups',10,NULL,35,210),(3118,3115,'Users',44,NULL,2,3),(3268,3116,'Users',182,NULL,14,15);
+INSERT INTO `aros` VALUES (3115,NULL,'RdGroups',8,NULL,1,4),(3116,NULL,'RdGroups',9,NULL,5,34),(3117,NULL,'RdGroups',10,NULL,35,210),(3118,3115,'Users',44,NULL,2,3),(3268,3116,'Users',182,NULL,14,15);
 /*!40000 ALTER TABLE `aros` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -610,18 +601,18 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `aros_acos`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `aros_acos` (
-  `id` int(10) NOT NULL AUTO_INCREMENT,
-  `aro_id` int(10) NOT NULL,
-  `aco_id` int(10) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `aro_id` int NOT NULL,
+  `aco_id` int NOT NULL,
   `_create` varchar(2) NOT NULL DEFAULT '0',
   `_read` varchar(2) NOT NULL DEFAULT '0',
   `_update` varchar(2) NOT NULL DEFAULT '0',
   `_delete` varchar(2) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `ARO_ACO_KEY` (`aro_id`,`aco_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=410 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=410 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -640,15 +631,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `checks`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `checks` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(40) NOT NULL,
   `value` varchar(40) NOT NULL DEFAULT '',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -667,16 +658,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `countries`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `countries` (
-  `id` int(5) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(50) DEFAULT NULL,
   `iso_code` varchar(2) DEFAULT NULL,
   `icon_file` varchar(100) DEFAULT NULL,
   `created` datetime DEFAULT NULL,
   `modified` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -685,7 +676,7 @@ CREATE TABLE `countries` (
 
 LOCK TABLES `countries` WRITE;
 /*!40000 ALTER TABLE `countries` DISABLE KEYS */;
-INSERT INTO `countries` VALUES (4,'United Kingdom','GB','/cake3/rd_cake/img/flags/GB.png','2012-10-05 04:55:12','2012-11-23 21:15:38'),(5,'South Africa','ZA','/cake3/rd_cake/img/flags/ZA.png','2012-10-07 04:30:48','2012-10-07 04:30:48'),(18,'Iran','IR','/cake2/rd_cake/webroot/img/flags/IR.png','2013-01-01 15:27:17','2013-01-01 15:27:17'),(19,'Portugal','PT','/cake2/rd_cake/webroot/img/flags/PT.png','2014-02-11 14:33:37','2014-02-11 14:33:37'),(20,'Spain','ES','/cake3/rd_cake/img/flags/ES.png','2014-02-20 22:23:55','2014-02-20 22:23:55'),(21,'Nicaragua','NI','/cake2/rd_cake/webroot/img/flags/NI.png','2014-02-21 15:20:32','2014-02-21 15:20:32'),(22,'Russia','RU','/cake3/rd_cake/img/flags/RU.png','2014-02-24 09:20:42','2014-02-24 09:20:42'),(23,'Ukraine','UA','/cake3/rd_cake/img/flags/UA.png','2025-01-01 00:00:00','2025-01-01 00:00:00'),(24,'Germany','DE','/cake3/rd_cake/img/flags/DE.png','2025-01-01 00:00:00','2025-01-01 00:00:00'),(25,'Poland','PL','/cake3/rd_cake/img/flags/PL.png','2025-01-01 00:00:00','2025-01-01 00:00:00'),(26,'France','FR','/cake3/rd_cake/img/flags/FR.png','2025-01-01 00:00:00','2025-01-01 00:00:00'),(27,'Italy','IT','/cake3/rd_cake/img/flags/IT.png','2025-01-01 00:00:00','2025-01-01 00:00:00');
+INSERT INTO `countries` VALUES (4,'United Kingdom','GB','/cake3/rd_cake/img/flags/GB.png','2012-10-05 04:55:12','2012-11-23 21:15:38'),(5,'South Africa','ZA','/cake3/rd_cake/img/flags/ZA.png','2012-10-07 04:30:48','2012-10-07 04:30:48'),(18,'Iran','IR','/cake2/rd_cake/webroot/img/flags/IR.png','2013-01-01 15:27:17','2013-01-01 15:27:17'),(19,'Portugal','PT','/cake2/rd_cake/webroot/img/flags/PT.png','2014-02-11 14:33:37','2014-02-11 14:33:37'),(20,'Spain','ES','/cake3/rd_cake/img/flags/ES.png','2014-02-20 22:23:55','2014-02-20 22:23:55'),(21,'Nicaragua','NI','/cake2/rd_cake/webroot/img/flags/NI.png','2014-02-21 15:20:32','2014-02-21 15:20:32'),(22,'Russia','RU','/cake3/rd_cake/img/flags/RU.png','2014-02-24 09:20:42','2014-02-24 09:20:42'),(23,'Ukraine','UA','/cake3/rd_cake/img/flags/UA.png','2026-07-31 23:15:34','2026-08-04 20:12:28'),(24,'Germany','DE','/cake3/rd_cake/img/flags/DE.png','2026-07-31 23:15:34','2026-08-04 20:12:28'),(25,'Poland','PL','/cake3/rd_cake/img/flags/PL.png','2026-07-31 23:15:34','2026-08-04 20:12:28'),(26,'France','FR','/cake3/rd_cake/img/flags/FR.png','2026-07-31 23:15:34','2026-08-04 20:12:28'),(27,'Italy','IT','/cake3/rd_cake/img/flags/IT.png','2026-07-31 23:15:34','2026-08-04 20:12:28');
 /*!40000 ALTER TABLE `countries` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -695,21 +686,21 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `data_collectors`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `data_collectors` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `dynamic_detail_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `dynamic_detail_id` int DEFAULT NULL,
   `email` varchar(255) NOT NULL,
   `mac` varchar(36) NOT NULL,
   `cp_mac` varchar(36) DEFAULT NULL,
   `public_ip` varchar(36) DEFAULT NULL,
   `nasid` varchar(255) DEFAULT NULL,
   `ssid` varchar(255) DEFAULT NULL,
-  `is_mobile` tinyint(1) NOT NULL DEFAULT 0,
+  `is_mobile` tinyint(1) NOT NULL DEFAULT '0',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -727,15 +718,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `device_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `device_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `device_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `device_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -754,36 +745,36 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `devices`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `devices` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(128) NOT NULL,
   `description` varchar(255) NOT NULL,
-  `active` tinyint(1) NOT NULL DEFAULT 0,
+  `active` tinyint(1) NOT NULL DEFAULT '0',
   `last_accept_time` datetime DEFAULT NULL,
   `last_reject_time` datetime DEFAULT NULL,
   `last_accept_nas` varchar(128) DEFAULT NULL,
   `last_reject_nas` varchar(128) DEFAULT NULL,
   `last_reject_message` varchar(255) DEFAULT NULL,
-  `permanent_user_id` int(11) DEFAULT NULL,
+  `permanent_user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `perc_time_used` int(6) DEFAULT NULL,
-  `perc_data_used` int(6) DEFAULT NULL,
-  `data_used` bigint(20) DEFAULT NULL,
-  `data_cap` bigint(20) DEFAULT NULL,
-  `time_used` int(12) DEFAULT NULL,
-  `time_cap` int(12) DEFAULT NULL,
+  `perc_time_used` int DEFAULT NULL,
+  `perc_data_used` int DEFAULT NULL,
+  `data_used` bigint DEFAULT NULL,
+  `data_cap` bigint DEFAULT NULL,
+  `time_used` int DEFAULT NULL,
+  `time_cap` int DEFAULT NULL,
   `time_cap_type` enum('hard','soft') DEFAULT 'soft',
   `data_cap_type` enum('hard','soft') DEFAULT 'soft',
   `realm` varchar(100) NOT NULL DEFAULT '',
-  `realm_id` int(11) DEFAULT NULL,
+  `realm_id` int DEFAULT NULL,
   `profile` varchar(100) NOT NULL DEFAULT '',
-  `profile_id` int(11) DEFAULT NULL,
+  `profile_id` int DEFAULT NULL,
   `from_date` datetime DEFAULT NULL,
   `to_date` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -801,15 +792,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `dynamic_client_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dynamic_client_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `dynamic_client_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `dynamic_client_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -827,15 +818,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `dynamic_client_realms`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dynamic_client_realms` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `dynamic_client_id` int(11) NOT NULL,
-  `realm_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `dynamic_client_id` int NOT NULL,
+  `realm_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -853,15 +844,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `dynamic_client_states`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dynamic_client_states` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `dynamic_client_id` char(36) NOT NULL,
-  `state` tinyint(1) NOT NULL DEFAULT 0,
+  `state` tinyint(1) NOT NULL DEFAULT '0',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -879,9 +870,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `dynamic_clients`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dynamic_clients` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(64) NOT NULL DEFAULT '',
   `nasidentifier` varchar(128) NOT NULL DEFAULT '',
   `calledstationid` varchar(128) NOT NULL DEFAULT '',
@@ -889,26 +880,26 @@ CREATE TABLE `dynamic_clients` (
   `last_contact_ip` varchar(128) NOT NULL DEFAULT '',
   `timezone` varchar(255) NOT NULL DEFAULT '',
   `monitor` enum('off','heartbeat','socket') DEFAULT 'off',
-  `session_auto_close` tinyint(1) NOT NULL DEFAULT 0,
-  `session_dead_time` int(5) NOT NULL DEFAULT 3600,
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
-  `active` tinyint(1) NOT NULL DEFAULT 1,
-  `on_public_maps` tinyint(1) NOT NULL DEFAULT 0,
+  `session_auto_close` tinyint(1) NOT NULL DEFAULT '0',
+  `session_dead_time` int NOT NULL DEFAULT '3600',
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
+  `active` tinyint(1) NOT NULL DEFAULT '1',
+  `on_public_maps` tinyint(1) NOT NULL DEFAULT '0',
   `lat` double DEFAULT NULL,
   `lon` double DEFAULT NULL,
   `photo_file_name` varchar(128) NOT NULL DEFAULT 'logo.jpg',
-  `user_id` int(11) DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `data_limit_active` tinyint(1) NOT NULL DEFAULT 0,
-  `data_limit_amount` int(11) NOT NULL DEFAULT 1,
+  `data_limit_active` tinyint(1) NOT NULL DEFAULT '0',
+  `data_limit_amount` int NOT NULL DEFAULT '1',
   `data_limit_unit` enum('kb','mb','gb','tb') DEFAULT 'mb',
-  `data_limit_reset_on` int(3) NOT NULL DEFAULT 1,
-  `data_limit_reset_hour` int(3) NOT NULL DEFAULT 0,
-  `data_limit_reset_minute` int(3) NOT NULL DEFAULT 0,
-  `data_used` bigint(20) DEFAULT NULL,
+  `data_limit_reset_on` int NOT NULL DEFAULT '1',
+  `data_limit_reset_hour` int NOT NULL DEFAULT '0',
+  `data_limit_reset_minute` int NOT NULL DEFAULT '0',
+  `data_used` bigint DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -926,15 +917,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `dynamic_detail_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dynamic_detail_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `dynamic_detail_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `dynamic_detail_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -952,15 +943,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `dynamic_detail_social_logins`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dynamic_detail_social_logins` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `dynamic_detail_id` int(11) NOT NULL,
-  `profile_id` int(11) NOT NULL,
-  `realm_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `dynamic_detail_id` int NOT NULL,
+  `profile_id` int NOT NULL,
+  `realm_id` int NOT NULL,
   `name` varchar(50) NOT NULL,
-  `enable` tinyint(1) NOT NULL DEFAULT 0,
-  `record_info` tinyint(1) NOT NULL DEFAULT 0,
+  `enable` tinyint(1) NOT NULL DEFAULT '0',
+  `record_info` tinyint(1) NOT NULL DEFAULT '0',
   `special_key` varchar(100) NOT NULL DEFAULT '',
   `secret` varchar(100) NOT NULL DEFAULT '',
   `type` enum('voucher','user') DEFAULT 'voucher',
@@ -969,7 +960,7 @@ CREATE TABLE `dynamic_detail_social_logins` (
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -987,11 +978,11 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `dynamic_details`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dynamic_details` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(64) NOT NULL DEFAULT '',
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
   `icon_file_name` varchar(128) NOT NULL DEFAULT 'logo.jpg',
   `phone` varchar(14) NOT NULL DEFAULT '',
   `fax` varchar(14) NOT NULL DEFAULT '',
@@ -1005,50 +996,50 @@ CREATE TABLE `dynamic_details` (
   `country` char(50) NOT NULL DEFAULT '',
   `lat` double DEFAULT NULL,
   `lon` double DEFAULT NULL,
-  `user_id` int(11) DEFAULT NULL,
-  `t_c_check` tinyint(1) NOT NULL DEFAULT 0,
+  `user_id` int DEFAULT NULL,
+  `t_c_check` tinyint(1) NOT NULL DEFAULT '0',
   `t_c_url` char(50) NOT NULL DEFAULT '',
-  `redirect_check` tinyint(1) NOT NULL DEFAULT 0,
+  `redirect_check` tinyint(1) NOT NULL DEFAULT '0',
   `redirect_url` char(200) NOT NULL DEFAULT '',
-  `slideshow_check` tinyint(1) NOT NULL DEFAULT 0,
-  `seconds_per_slide` int(3) NOT NULL DEFAULT 30,
-  `connect_check` tinyint(1) NOT NULL DEFAULT 0,
+  `slideshow_check` tinyint(1) NOT NULL DEFAULT '0',
+  `seconds_per_slide` int NOT NULL DEFAULT '30',
+  `connect_check` tinyint(1) NOT NULL DEFAULT '0',
   `connect_username` char(50) NOT NULL DEFAULT '',
   `connect_suffix` char(50) NOT NULL DEFAULT 'nasid',
-  `connect_delay` int(3) NOT NULL DEFAULT 0,
-  `connect_only` tinyint(1) NOT NULL DEFAULT 0,
+  `connect_delay` int NOT NULL DEFAULT '0',
+  `connect_only` tinyint(1) NOT NULL DEFAULT '0',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `user_login_check` tinyint(1) NOT NULL DEFAULT 1,
-  `voucher_login_check` tinyint(1) NOT NULL DEFAULT 0,
-  `auto_suffix_check` tinyint(1) NOT NULL DEFAULT 0,
+  `user_login_check` tinyint(1) NOT NULL DEFAULT '1',
+  `voucher_login_check` tinyint(1) NOT NULL DEFAULT '0',
+  `auto_suffix_check` tinyint(1) NOT NULL DEFAULT '0',
   `auto_suffix` char(200) NOT NULL DEFAULT '',
-  `usage_show_check` tinyint(1) NOT NULL DEFAULT 1,
-  `usage_refresh_interval` int(3) NOT NULL DEFAULT 120,
+  `usage_show_check` tinyint(1) NOT NULL DEFAULT '1',
+  `usage_refresh_interval` int NOT NULL DEFAULT '120',
   `theme` char(200) NOT NULL DEFAULT 'Default',
-  `register_users` tinyint(1) NOT NULL DEFAULT 0,
-  `lost_password` tinyint(1) NOT NULL DEFAULT 0,
-  `social_enable` tinyint(1) NOT NULL DEFAULT 0,
-  `social_temp_permanent_user_id` int(11) DEFAULT NULL,
+  `register_users` tinyint(1) NOT NULL DEFAULT '0',
+  `lost_password` tinyint(1) NOT NULL DEFAULT '0',
+  `social_enable` tinyint(1) NOT NULL DEFAULT '0',
+  `social_temp_permanent_user_id` int DEFAULT NULL,
   `coova_desktop_url` varchar(255) NOT NULL DEFAULT '',
   `coova_mobile_url` varchar(255) NOT NULL DEFAULT '',
   `mikrotik_desktop_url` varchar(255) NOT NULL DEFAULT '',
   `mikrotik_mobile_url` varchar(255) NOT NULL DEFAULT '',
   `default_language` varchar(255) NOT NULL DEFAULT '',
-  `realm_id` int(11) DEFAULT NULL,
-  `profile_id` int(11) DEFAULT NULL,
-  `reg_auto_suffix_check` tinyint(1) NOT NULL DEFAULT 0,
+  `realm_id` int DEFAULT NULL,
+  `profile_id` int DEFAULT NULL,
+  `reg_auto_suffix_check` tinyint(1) NOT NULL DEFAULT '0',
   `reg_auto_suffix` char(200) NOT NULL DEFAULT '',
-  `reg_mac_check` tinyint(1) NOT NULL DEFAULT 0,
-  `reg_auto_add` tinyint(1) NOT NULL DEFAULT 0,
-  `reg_email` tinyint(1) NOT NULL DEFAULT 0,
-  `slideshow_enforce_watching` tinyint(1) NOT NULL DEFAULT 1,
-  `slideshow_enforce_seconds` int(4) NOT NULL DEFAULT 10,
+  `reg_mac_check` tinyint(1) NOT NULL DEFAULT '0',
+  `reg_auto_add` tinyint(1) NOT NULL DEFAULT '0',
+  `reg_email` tinyint(1) NOT NULL DEFAULT '0',
+  `slideshow_enforce_watching` tinyint(1) NOT NULL DEFAULT '1',
+  `slideshow_enforce_seconds` int NOT NULL DEFAULT '10',
   `available_languages` varchar(255) NOT NULL DEFAULT '',
-  `ctc_require_email` tinyint(1) NOT NULL DEFAULT 0,
-  `ctc_resupply_email_interval` int(4) NOT NULL DEFAULT 0,
+  `ctc_require_email` tinyint(1) NOT NULL DEFAULT '0',
+  `ctc_resupply_email_interval` int NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1057,7 +1048,7 @@ CREATE TABLE `dynamic_details` (
 
 LOCK TABLES `dynamic_details` WRITE;
 /*!40000 ALTER TABLE `dynamic_details` DISABLE KEYS */;
-INSERT INTO `dynamic_details` VALUES (3,'SA Coast - Struisbaai',1,'1484077003.png','27128037032','27128037033','27128037034','bredasdorp@discovercapeagulhas.co.za','http://www.discovercapeagulhas.co.za/','1','Longstreet','Bredasdorp','Bredasdorp','South Africa',0,0,44,1,'http://www.radiusdesk.com',0,'http://www.radiusdesk.com',1,30,1,'click_to_connect','ssid',0,0,'2013-05-23 09:57:09','2017-05-21 14:21:28',1,1,1,'mysite',1,120,'Default',0,1,0,187,'/rd_login/cc/d/index.html','/rd_login/cc/m/index.html','/rd_login/mt/d/index.html','/rd_login/mt/m/index.html','en_GB',NULL,NULL,0,'',0,0,0,1,30,'en_GB,fr_FR,en_GB',0,0);
+INSERT INTO `dynamic_details` VALUES (3,'SA Coast - Struisbaai',1,'1484077003.png','27128037032','27128037033','27128037034','bredasdorp@discovercapeagulhas.co.za','http://www.discovercapeagulhas.co.za/','1','Longstreet','Bredasdorp','Bredasdorp','South Africa',0,0,44,1,'http://www.radiusdesk.com',0,'http://www.radiusdesk.com',1,30,1,'click_to_connect','ssid',0,0,'2013-05-23 09:57:09','2026-08-01 01:11:08',1,1,1,'mysite',1,120,'Default',0,1,0,187,'/rd_login/cc/d/index.html','/rd_login/cc/m/index.html','/rd_login/mt/d/index.html','/rd_login/mt/m/index.html','uk_UA',NULL,NULL,0,'',0,0,0,1,30,'en_GB,fr_FR,uk_UA,ru_RU,pl_PL,de_DE,it_IT,es_ES,af_ZA',0,0);
 /*!40000 ALTER TABLE `dynamic_details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1067,16 +1058,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `dynamic_pages`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dynamic_pages` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `dynamic_detail_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `dynamic_detail_id` int NOT NULL,
   `name` varchar(128) NOT NULL DEFAULT '',
   `content` text NOT NULL,
   `created` datetime DEFAULT NULL,
   `modified` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1095,18 +1086,18 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `dynamic_pairs`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dynamic_pairs` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(64) NOT NULL DEFAULT '',
   `value` varchar(64) NOT NULL DEFAULT '',
-  `priority` int(11) NOT NULL DEFAULT 1,
-  `dynamic_detail_id` int(11) DEFAULT NULL,
-  `user_id` int(11) DEFAULT NULL,
+  `priority` int NOT NULL DEFAULT '1',
+  `dynamic_detail_id` int DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1125,25 +1116,25 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `dynamic_photos`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dynamic_photos` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `dynamic_detail_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `dynamic_detail_id` int NOT NULL,
   `title` varchar(128) NOT NULL DEFAULT '',
   `description` varchar(250) NOT NULL DEFAULT '',
   `url` varchar(250) NOT NULL DEFAULT '',
   `file_name` varchar(128) NOT NULL DEFAULT 'logo.jpg',
   `created` datetime DEFAULT NULL,
   `modified` datetime DEFAULT NULL,
-  `active` tinyint(1) NOT NULL DEFAULT 1,
+  `active` tinyint(1) NOT NULL DEFAULT '1',
   `fit` enum('stretch_to_fit','horizontal','vertical','original','dynamic') DEFAULT 'stretch_to_fit',
   `background_color` varchar(7) NOT NULL DEFAULT 'ffffff',
-  `slide_duration` int(4) NOT NULL DEFAULT 10,
-  `include_title` tinyint(1) NOT NULL DEFAULT 1,
-  `include_description` tinyint(1) NOT NULL DEFAULT 1,
+  `slide_duration` int NOT NULL DEFAULT '10',
+  `include_title` tinyint(1) NOT NULL DEFAULT '1',
+  `include_description` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   KEY `title` (`title`)
-) ENGINE=InnoDB AUTO_INCREMENT=114 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=114 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1162,16 +1153,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `email_messages`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `email_messages` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(64) NOT NULL DEFAULT '',
   `title` varchar(64) NOT NULL DEFAULT '',
   `message` varchar(255) NOT NULL DEFAULT '',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1185,47 +1176,21 @@ INSERT INTO `email_messages` VALUES (3,'April','Goed Self','Wasssssssaaaap!','20
 UNLOCK TABLES;
 
 --
--- Table structure for table `groups`
---
-
-DROP TABLE IF EXISTS `groups`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `groups` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(100) NOT NULL,
-  `created` datetime DEFAULT NULL,
-  `modified` datetime DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `groups`
---
-
-LOCK TABLES `groups` WRITE;
-/*!40000 ALTER TABLE `groups` DISABLE KEYS */;
-INSERT INTO `groups` VALUES (8,'Administrators','2012-12-10 13:13:09','2012-12-10 13:13:09'),(9,'Access Providers','2012-12-10 13:13:19','2012-12-10 13:13:19'),(10,'Permanent Users','2012-12-10 13:13:28','2012-12-10 13:13:28');
-/*!40000 ALTER TABLE `groups` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `languages`
 --
 
 DROP TABLE IF EXISTS `languages`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `languages` (
-  `id` int(5) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(50) DEFAULT NULL,
   `iso_code` varchar(2) DEFAULT NULL,
-  `rtl` tinyint(1) NOT NULL DEFAULT 0,
+  `rtl` tinyint(1) NOT NULL DEFAULT '0',
   `created` datetime DEFAULT NULL,
   `modified` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1234,7 +1199,7 @@ CREATE TABLE `languages` (
 
 LOCK TABLES `languages` WRITE;
 /*!40000 ALTER TABLE `languages` DISABLE KEYS */;
-INSERT INTO `languages` VALUES (4,'English','en',0,'2012-10-05 04:55:28','2012-10-06 07:58:26'),(5,'Ukrainian','uk',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(6,'Russian','ru',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(7,'German','de',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(8,'Polish','pl',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(9,'French','fr',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(10,'Italian','it',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(11,'Spanish','es',0,'2025-01-01 00:00:00','2025-01-01 00:00:00'),(12,'Afrikaans','af',0,'2025-01-01 00:00:00','2025-01-01 00:00:00');
+INSERT INTO `languages` VALUES (4,'English','en',0,'2012-10-05 04:55:28','2012-10-06 07:58:26'),(5,'Ukrainian','uk',0,'2026-07-31 23:15:34','2026-08-04 20:12:28'),(6,'Russian','ru',0,'2026-07-31 23:15:34','2026-08-04 20:12:28'),(7,'German','de',0,'2026-07-31 23:15:34','2026-08-04 20:12:28'),(8,'Polish','pl',0,'2026-07-31 23:15:34','2026-08-04 20:12:28'),(9,'French','fr',0,'2026-07-31 23:15:34','2026-08-04 20:12:28'),(10,'Italian','it',0,'2026-07-31 23:15:34','2026-08-04 20:12:28'),(11,'Spanish','es',0,'2026-07-31 23:15:34','2026-08-04 20:12:28'),(12,'Afrikaans','af',0,'2026-07-31 23:15:34','2026-08-04 20:12:28');
 /*!40000 ALTER TABLE `languages` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1244,20 +1209,20 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `licensed_devices`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `licensed_devices` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(64) NOT NULL DEFAULT '',
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
-  `master_key` tinyint(1) NOT NULL DEFAULT 1,
-  `provider_key` tinyint(1) NOT NULL DEFAULT 0,
-  `user_id` int(11) DEFAULT NULL,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
+  `master_key` tinyint(1) NOT NULL DEFAULT '1',
+  `provider_key` tinyint(1) NOT NULL DEFAULT '0',
+  `user_id` int DEFAULT NULL,
   `extra_name` varchar(100) NOT NULL DEFAULT '',
   `extra_value` varchar(100) NOT NULL DEFAULT '',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1275,17 +1240,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `limits`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `limits` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
   `alias` varchar(100) NOT NULL DEFAULT '',
-  `active` tinyint(1) NOT NULL DEFAULT 0,
-  `count` int(11) DEFAULT NULL,
+  `active` tinyint(1) NOT NULL DEFAULT '0',
+  `count` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1303,19 +1268,19 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `mac_usages`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `mac_usages` (
-  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `mac` varchar(17) NOT NULL,
   `username` varchar(255) NOT NULL DEFAULT '',
-  `data_used` bigint(20) DEFAULT NULL,
-  `data_cap` bigint(20) DEFAULT NULL,
-  `time_used` int(12) DEFAULT NULL,
-  `time_cap` int(12) DEFAULT NULL,
+  `data_used` bigint DEFAULT NULL,
+  `data_cap` bigint DEFAULT NULL,
+  `time_used` int DEFAULT NULL,
+  `time_cap` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1334,27 +1299,27 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `mesh_entries`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `mesh_entries` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `mesh_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `mesh_id` int DEFAULT NULL,
   `name` varchar(128) NOT NULL,
-  `hidden` tinyint(1) NOT NULL DEFAULT 0,
-  `isolate` tinyint(1) NOT NULL DEFAULT 0,
-  `apply_to_all` tinyint(1) NOT NULL DEFAULT 0,
+  `hidden` tinyint(1) NOT NULL DEFAULT '0',
+  `isolate` tinyint(1) NOT NULL DEFAULT '0',
+  `apply_to_all` tinyint(1) NOT NULL DEFAULT '0',
   `encryption` enum('none','wep','psk','psk2','wpa','wpa2') DEFAULT 'none',
   `special_key` varchar(100) NOT NULL DEFAULT '',
   `auth_server` varchar(255) NOT NULL DEFAULT '',
   `auth_secret` varchar(255) NOT NULL DEFAULT '',
-  `dynamic_vlan` tinyint(1) NOT NULL DEFAULT 0,
+  `dynamic_vlan` tinyint(1) NOT NULL DEFAULT '0',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `chk_maxassoc` tinyint(1) NOT NULL DEFAULT 0,
-  `maxassoc` int(6) DEFAULT 100,
+  `chk_maxassoc` tinyint(1) NOT NULL DEFAULT '0',
+  `maxassoc` int DEFAULT '100',
   `macfilter` enum('disable','allow','deny') DEFAULT 'disable',
-  `permanent_user_id` int(11) NOT NULL,
+  `permanent_user_id` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=58 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=58 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1373,10 +1338,10 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `mesh_exit_captive_portals`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `mesh_exit_captive_portals` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `mesh_exit_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `mesh_exit_id` int NOT NULL,
   `radius_1` varchar(128) NOT NULL,
   `radius_2` varchar(128) NOT NULL DEFAULT '',
   `radius_secret` varchar(128) NOT NULL,
@@ -1384,25 +1349,25 @@ CREATE TABLE `mesh_exit_captive_portals` (
   `uam_url` varchar(255) NOT NULL,
   `uam_secret` varchar(255) NOT NULL,
   `walled_garden` varchar(255) NOT NULL,
-  `swap_octets` tinyint(1) NOT NULL DEFAULT 0,
+  `swap_octets` tinyint(1) NOT NULL DEFAULT '0',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `mac_auth` tinyint(1) NOT NULL DEFAULT 0,
-  `proxy_enable` tinyint(1) NOT NULL DEFAULT 0,
+  `mac_auth` tinyint(1) NOT NULL DEFAULT '0',
+  `proxy_enable` tinyint(1) NOT NULL DEFAULT '0',
   `proxy_ip` varchar(128) NOT NULL DEFAULT '',
-  `proxy_port` int(11) NOT NULL DEFAULT 3128,
+  `proxy_port` int NOT NULL DEFAULT '3128',
   `proxy_auth_username` varchar(128) NOT NULL DEFAULT '',
   `proxy_auth_password` varchar(128) NOT NULL DEFAULT '',
   `coova_optional` varchar(255) NOT NULL DEFAULT '',
-  `dns_manual` tinyint(1) NOT NULL DEFAULT 0,
+  `dns_manual` tinyint(1) NOT NULL DEFAULT '0',
   `dns1` varchar(128) NOT NULL DEFAULT '',
   `dns2` varchar(128) NOT NULL DEFAULT '',
-  `uamanydns` tinyint(1) NOT NULL DEFAULT 0,
-  `dnsparanoia` tinyint(1) NOT NULL DEFAULT 0,
-  `dnsdesk` tinyint(1) NOT NULL DEFAULT 0,
-  `mesh_exit_upstream_id` int(11) DEFAULT NULL,
+  `uamanydns` tinyint(1) NOT NULL DEFAULT '0',
+  `dnsparanoia` tinyint(1) NOT NULL DEFAULT '0',
+  `dnsdesk` tinyint(1) NOT NULL DEFAULT '0',
+  `mesh_exit_upstream_id` int DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1421,15 +1386,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `mesh_exit_mesh_entries`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `mesh_exit_mesh_entries` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `mesh_exit_id` int(11) NOT NULL,
-  `mesh_entry_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `mesh_exit_id` int NOT NULL,
+  `mesh_entry_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=136 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=136 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1448,17 +1413,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `mesh_exits`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `mesh_exits` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `mesh_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `mesh_id` int DEFAULT NULL,
   `name` varchar(128) NOT NULL,
   `type` enum('bridge','tagged_bridge','nat','captive_portal','openvpn_bridge','tagged_bridge_l3') DEFAULT NULL,
-  `auto_detect` tinyint(1) NOT NULL DEFAULT 0,
-  `vlan` int(4) DEFAULT NULL,
+  `auto_detect` tinyint(1) NOT NULL DEFAULT '0',
+  `vlan` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `openvpn_server_id` int(11) DEFAULT NULL,
+  `openvpn_server_id` int DEFAULT NULL,
   `proto` enum('static','dhcp','dhcpv6') DEFAULT 'dhcp',
   `ipaddr` varchar(50) NOT NULL DEFAULT '',
   `netmask` varchar(50) NOT NULL DEFAULT '',
@@ -1466,7 +1431,7 @@ CREATE TABLE `mesh_exits` (
   `dns_1` varchar(50) NOT NULL DEFAULT '',
   `dns_2` varchar(50) NOT NULL DEFAULT '',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=61 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=61 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1485,15 +1450,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `mesh_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `mesh_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `mesh_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `mesh_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1511,25 +1476,25 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `mesh_settings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `mesh_settings` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `mesh_id` int(11) DEFAULT NULL,
-  `aggregated_ogms` tinyint(1) NOT NULL DEFAULT 1,
-  `ap_isolation` tinyint(1) NOT NULL DEFAULT 0,
-  `bonding` tinyint(1) NOT NULL DEFAULT 0,
-  `bridge_loop_avoidance` tinyint(1) NOT NULL DEFAULT 0,
-  `fragmentation` tinyint(1) NOT NULL DEFAULT 1,
-  `distributed_arp_table` tinyint(1) NOT NULL DEFAULT 1,
-  `orig_interval` int(10) NOT NULL DEFAULT 1000,
-  `gw_sel_class` int(10) NOT NULL DEFAULT 20,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `mesh_id` int DEFAULT NULL,
+  `aggregated_ogms` tinyint(1) NOT NULL DEFAULT '1',
+  `ap_isolation` tinyint(1) NOT NULL DEFAULT '0',
+  `bonding` tinyint(1) NOT NULL DEFAULT '0',
+  `bridge_loop_avoidance` tinyint(1) NOT NULL DEFAULT '0',
+  `fragmentation` tinyint(1) NOT NULL DEFAULT '1',
+  `distributed_arp_table` tinyint(1) NOT NULL DEFAULT '1',
+  `orig_interval` int NOT NULL DEFAULT '1000',
+  `gw_sel_class` int NOT NULL DEFAULT '20',
   `connectivity` enum('IBSS','mesh_point') DEFAULT 'mesh_point',
-  `encryption` tinyint(1) NOT NULL DEFAULT 0,
+  `encryption` tinyint(1) NOT NULL DEFAULT '0',
   `encryption_key` varchar(63) NOT NULL DEFAULT '',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1548,16 +1513,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `mesh_specifics`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `mesh_specifics` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `mesh_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `mesh_id` int NOT NULL,
   `name` varchar(255) NOT NULL,
   `value` varchar(255) NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1575,18 +1540,18 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `meshes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `meshes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(128) NOT NULL,
   `ssid` varchar(32) NOT NULL,
   `bssid` varchar(32) NOT NULL,
-  `user_id` int(11) DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 0,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=42 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=42 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1605,15 +1570,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `na_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `na_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `na_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `na_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1631,15 +1596,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `na_realms`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `na_realms` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `na_id` int(11) NOT NULL,
-  `realm_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `na_id` int NOT NULL,
+  `realm_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1658,15 +1623,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `na_states`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `na_states` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `na_id` char(36) NOT NULL,
-  `state` tinyint(1) NOT NULL DEFAULT 0,
+  `state` tinyint(1) NOT NULL DEFAULT '0',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1684,15 +1649,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `na_tags`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `na_tags` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `na_id` int(11) NOT NULL,
-  `tag_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `na_id` int NOT NULL,
+  `tag_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1711,40 +1676,40 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `nas`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `nas` (
-  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `nasname` varchar(128) NOT NULL,
   `shortname` varchar(32) DEFAULT NULL,
   `nasidentifier` varchar(64) NOT NULL DEFAULT '',
   `type` varchar(30) DEFAULT 'other',
-  `ports` int(5) DEFAULT NULL,
+  `ports` int DEFAULT NULL,
   `secret` varchar(60) NOT NULL DEFAULT 'secret',
   `server` varchar(64) DEFAULT NULL,
   `community` varchar(50) DEFAULT NULL,
   `description` varchar(200) DEFAULT 'RADIUS Client',
   `connection_type` enum('direct','openvpn','pptp','dynamic') DEFAULT 'direct',
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
-  `record_auth` tinyint(1) NOT NULL DEFAULT 0,
-  `ignore_acct` tinyint(1) NOT NULL DEFAULT 0,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
+  `record_auth` tinyint(1) NOT NULL DEFAULT '0',
+  `ignore_acct` tinyint(1) NOT NULL DEFAULT '0',
   `dynamic_attribute` varchar(50) NOT NULL DEFAULT '',
   `dynamic_value` varchar(50) NOT NULL DEFAULT '',
   `monitor` enum('off','ping','heartbeat') DEFAULT 'off',
-  `ping_interval` int(5) NOT NULL DEFAULT 600,
-  `heartbeat_dead_after` int(5) NOT NULL DEFAULT 600,
+  `ping_interval` int NOT NULL DEFAULT '600',
+  `heartbeat_dead_after` int NOT NULL DEFAULT '600',
   `last_contact` datetime DEFAULT NULL,
-  `session_auto_close` tinyint(1) NOT NULL DEFAULT 0,
-  `session_dead_time` int(5) NOT NULL DEFAULT 3600,
-  `on_public_maps` tinyint(1) NOT NULL DEFAULT 0,
+  `session_auto_close` tinyint(1) NOT NULL DEFAULT '0',
+  `session_dead_time` int NOT NULL DEFAULT '3600',
+  `on_public_maps` tinyint(1) NOT NULL DEFAULT '0',
   `lat` double DEFAULT NULL,
   `lon` double DEFAULT NULL,
   `photo_file_name` varchar(128) NOT NULL DEFAULT 'logo.jpg',
-  `user_id` int(11) DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `nasname` (`nasname`)
-) ENGINE=InnoDB AUTO_INCREMENT=60 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=60 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1763,12 +1728,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `new_accountings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `new_accountings` (
   `mac` varchar(17) NOT NULL,
   `username` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`mac`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1786,17 +1751,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_actions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_actions` (
-  `id` int(10) NOT NULL AUTO_INCREMENT,
-  `node_id` int(10) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_id` int NOT NULL,
   `action` enum('execute') DEFAULT 'execute',
   `command` varchar(500) DEFAULT '',
   `status` enum('awaiting','fetched','replied') DEFAULT 'awaiting',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1814,36 +1779,36 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_ibss_connections`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_ibss_connections` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `node_id` int(11) DEFAULT NULL,
-  `station_node_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_id` int DEFAULT NULL,
+  `station_node_id` int DEFAULT NULL,
   `vendor` varchar(255) DEFAULT NULL,
   `mac` varchar(17) NOT NULL,
-  `tx_bytes` bigint(20) NOT NULL,
-  `rx_bytes` bigint(20) NOT NULL,
-  `tx_packets` int(11) NOT NULL,
-  `rx_packets` int(11) NOT NULL,
-  `tx_bitrate` int(11) NOT NULL,
-  `rx_bitrate` int(11) NOT NULL,
+  `tx_bytes` bigint NOT NULL,
+  `rx_bytes` bigint NOT NULL,
+  `tx_packets` int NOT NULL,
+  `rx_packets` int NOT NULL,
+  `tx_bitrate` int NOT NULL,
+  `rx_bitrate` int NOT NULL,
   `tx_extra_info` varchar(255) NOT NULL,
   `rx_extra_info` varchar(255) NOT NULL,
   `authenticated` enum('yes','no') DEFAULT 'no',
   `authorized` enum('yes','no') DEFAULT 'no',
   `tdls_peer` varchar(255) NOT NULL,
   `preamble` enum('long','short') DEFAULT 'long',
-  `tx_failed` int(11) NOT NULL,
-  `inactive_time` int(11) NOT NULL,
+  `tx_failed` int NOT NULL,
+  `inactive_time` int NOT NULL,
   `WMM_WME` enum('yes','no') DEFAULT 'no',
-  `tx_retries` int(11) NOT NULL,
+  `tx_retries` int NOT NULL,
   `MFP` enum('yes','no') DEFAULT 'no',
-  `signal` int(11) NOT NULL,
-  `signal_avg` int(11) NOT NULL,
+  `signal` int NOT NULL,
+  `signal_avg` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1861,12 +1826,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_loads`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_loads` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `node_id` int(11) DEFAULT NULL,
-  `mem_total` int(11) DEFAULT NULL,
-  `mem_free` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_id` int DEFAULT NULL,
+  `mem_total` int DEFAULT NULL,
+  `mem_free` int DEFAULT NULL,
   `uptime` varchar(255) DEFAULT NULL,
   `system_time` varchar(255) NOT NULL,
   `load_1` float(2,2) NOT NULL,
@@ -1875,7 +1840,7 @@ CREATE TABLE `node_loads` (
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1893,15 +1858,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_mesh_entries`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_mesh_entries` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `node_id` int(11) NOT NULL,
-  `mesh_entry_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_id` int NOT NULL,
+  `mesh_entry_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1919,15 +1884,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_mesh_exits`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_mesh_exits` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `node_id` int(11) NOT NULL,
-  `mesh_exit_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_id` int NOT NULL,
+  `mesh_exit_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1945,16 +1910,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_mp_settings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_mp_settings` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `node_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_id` int DEFAULT NULL,
   `name` varchar(50) DEFAULT NULL,
   `value` varchar(255) NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1972,18 +1937,18 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_neighbors`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_neighbors` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `node_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_id` int DEFAULT NULL,
   `gateway` enum('yes','no') DEFAULT 'no',
-  `neighbor_id` int(11) DEFAULT NULL,
+  `neighbor_id` int DEFAULT NULL,
   `metric` decimal(6,4) NOT NULL,
   `hwmode` char(5) DEFAULT '11g',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2001,33 +1966,33 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_settings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_settings` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `mesh_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `mesh_id` int DEFAULT NULL,
   `password` varchar(128) NOT NULL,
-  `power` int(3) NOT NULL DEFAULT 100,
-  `all_power` tinyint(1) NOT NULL DEFAULT 1,
-  `two_chan` int(3) NOT NULL DEFAULT 6,
-  `five_chan` int(3) NOT NULL DEFAULT 44,
-  `heartbeat_interval` int(5) NOT NULL DEFAULT 60,
-  `heartbeat_dead_after` int(5) NOT NULL DEFAULT 600,
+  `power` int NOT NULL DEFAULT '100',
+  `all_power` tinyint(1) NOT NULL DEFAULT '1',
+  `two_chan` int NOT NULL DEFAULT '6',
+  `five_chan` int NOT NULL DEFAULT '44',
+  `heartbeat_interval` int NOT NULL DEFAULT '60',
+  `heartbeat_dead_after` int NOT NULL DEFAULT '600',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   `password_hash` varchar(100) NOT NULL DEFAULT '',
-  `eth_br_chk` tinyint(1) NOT NULL DEFAULT 0,
-  `eth_br_with` int(11) NOT NULL DEFAULT 0,
-  `eth_br_for_all` tinyint(1) NOT NULL DEFAULT 1,
+  `eth_br_chk` tinyint(1) NOT NULL DEFAULT '0',
+  `eth_br_with` int NOT NULL DEFAULT '0',
+  `eth_br_for_all` tinyint(1) NOT NULL DEFAULT '1',
   `tz_name` varchar(128) NOT NULL DEFAULT 'America/New York',
   `tz_value` varchar(128) NOT NULL DEFAULT 'EST5EDT,M3.2.0,M11.1.0',
   `country` varchar(5) NOT NULL DEFAULT 'US',
-  `gw_dhcp_timeout` int(5) NOT NULL DEFAULT 120,
-  `gw_use_previous` tinyint(1) NOT NULL DEFAULT 1,
-  `gw_auto_reboot` tinyint(1) NOT NULL DEFAULT 1,
-  `gw_auto_reboot_time` int(5) NOT NULL DEFAULT 600,
+  `gw_dhcp_timeout` int NOT NULL DEFAULT '120',
+  `gw_use_previous` tinyint(1) NOT NULL DEFAULT '1',
+  `gw_auto_reboot` tinyint(1) NOT NULL DEFAULT '1',
+  `gw_auto_reboot_time` int NOT NULL DEFAULT '600',
   `client_key` varchar(255) NOT NULL DEFAULT 'radiusdesk',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2046,36 +2011,36 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_stations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_stations` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `node_id` int(11) DEFAULT NULL,
-  `mesh_entry_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_id` int DEFAULT NULL,
+  `mesh_entry_id` int DEFAULT NULL,
   `vendor` varchar(255) DEFAULT NULL,
   `mac` varchar(17) NOT NULL,
-  `tx_bytes` bigint(20) NOT NULL,
-  `rx_bytes` bigint(20) NOT NULL,
-  `tx_packets` int(11) NOT NULL,
-  `rx_packets` int(11) NOT NULL,
-  `tx_bitrate` int(11) NOT NULL,
-  `rx_bitrate` int(11) NOT NULL,
+  `tx_bytes` bigint NOT NULL,
+  `rx_bytes` bigint NOT NULL,
+  `tx_packets` int NOT NULL,
+  `rx_packets` int NOT NULL,
+  `tx_bitrate` int NOT NULL,
+  `rx_bitrate` int NOT NULL,
   `tx_extra_info` varchar(255) NOT NULL,
   `rx_extra_info` varchar(255) NOT NULL,
   `authenticated` enum('yes','no') DEFAULT 'no',
   `authorized` enum('yes','no') DEFAULT 'no',
   `tdls_peer` varchar(255) NOT NULL,
   `preamble` enum('long','short') DEFAULT 'long',
-  `tx_failed` int(11) NOT NULL,
-  `inactive_time` int(11) NOT NULL,
+  `tx_failed` int NOT NULL,
+  `inactive_time` int NOT NULL,
   `WMM_WME` enum('yes','no') DEFAULT 'no',
-  `tx_retries` int(11) NOT NULL,
+  `tx_retries` int NOT NULL,
   `MFP` enum('yes','no') DEFAULT 'no',
-  `signal` int(11) NOT NULL,
-  `signal_avg` int(11) NOT NULL,
+  `signal` int NOT NULL,
+  `signal_avg` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2093,17 +2058,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_systems`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_systems` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `node_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_id` int DEFAULT NULL,
   `name` varchar(255) NOT NULL,
   `value` varchar(255) NOT NULL,
   `group` varchar(255) NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2121,16 +2086,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `node_wifi_settings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `node_wifi_settings` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `node_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `node_id` int DEFAULT NULL,
   `name` varchar(50) DEFAULT NULL,
   `value` varchar(255) DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2149,37 +2114,37 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `nodes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `nodes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `mesh_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `mesh_id` int DEFAULT NULL,
   `name` varchar(255) NOT NULL,
   `description` varchar(255) NOT NULL,
   `mac` varchar(255) NOT NULL,
   `hardware` varchar(255) DEFAULT NULL,
-  `power` int(3) NOT NULL DEFAULT 100,
+  `power` int NOT NULL DEFAULT '100',
   `ip` varchar(255) DEFAULT NULL,
   `last_contact` datetime DEFAULT NULL,
-  `on_public_maps` tinyint(1) NOT NULL DEFAULT 0,
+  `on_public_maps` tinyint(1) NOT NULL DEFAULT '0',
   `lat` double DEFAULT NULL,
   `lon` double DEFAULT NULL,
   `photo_file_name` varchar(128) NOT NULL DEFAULT 'logo.jpg',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
-  `radio0_enable` tinyint(1) NOT NULL DEFAULT 1,
-  `radio0_mesh` tinyint(1) NOT NULL DEFAULT 1,
-  `radio0_entry` tinyint(1) NOT NULL DEFAULT 1,
-  `radio0_band` tinyint(3) NOT NULL DEFAULT 24,
-  `radio0_two_chan` int(4) NOT NULL DEFAULT 1,
-  `radio0_five_chan` int(4) NOT NULL DEFAULT 44,
-  `radio1_enable` tinyint(1) NOT NULL DEFAULT 1,
-  `radio1_mesh` tinyint(1) NOT NULL DEFAULT 1,
-  `radio1_entry` tinyint(1) NOT NULL DEFAULT 1,
-  `radio1_band` tinyint(3) NOT NULL DEFAULT 5,
-  `radio1_two_chan` int(4) NOT NULL DEFAULT 1,
-  `radio1_five_chan` int(4) NOT NULL DEFAULT 44,
+  `radio0_enable` tinyint(1) NOT NULL DEFAULT '1',
+  `radio0_mesh` tinyint(1) NOT NULL DEFAULT '1',
+  `radio0_entry` tinyint(1) NOT NULL DEFAULT '1',
+  `radio0_band` tinyint NOT NULL DEFAULT '24',
+  `radio0_two_chan` int NOT NULL DEFAULT '1',
+  `radio0_five_chan` int NOT NULL DEFAULT '44',
+  `radio1_enable` tinyint(1) NOT NULL DEFAULT '1',
+  `radio1_mesh` tinyint(1) NOT NULL DEFAULT '1',
+  `radio1_entry` tinyint(1) NOT NULL DEFAULT '1',
+  `radio1_band` tinyint NOT NULL DEFAULT '5',
+  `radio1_two_chan` int NOT NULL DEFAULT '1',
+  `radio1_five_chan` int NOT NULL DEFAULT '44',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2198,16 +2163,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `note` text NOT NULL,
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
-  `user_id` int(11) DEFAULT NULL,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=91 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=91 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2226,19 +2191,19 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `openvpn_clients`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `openvpn_clients` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(255) NOT NULL,
   `password` varchar(255) DEFAULT NULL,
-  `subnet` int(3) DEFAULT NULL,
-  `peer1` int(3) DEFAULT NULL,
-  `peer2` int(3) DEFAULT NULL,
-  `na_id` int(11) DEFAULT NULL,
+  `subnet` int DEFAULT NULL,
+  `peer1` int DEFAULT NULL,
+  `peer2` int DEFAULT NULL,
+  `na_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2256,23 +2221,23 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `openvpn_server_clients`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `openvpn_server_clients` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `mesh_ap_profile` enum('mesh','ap_profile') DEFAULT 'mesh',
-  `openvpn_server_id` int(11) DEFAULT NULL,
-  `mesh_id` int(11) DEFAULT NULL,
-  `mesh_exit_id` int(11) DEFAULT NULL,
-  `ap_profile_id` int(11) DEFAULT NULL,
-  `ap_profile_exit_id` int(11) DEFAULT NULL,
-  `ap_id` int(11) DEFAULT NULL,
+  `openvpn_server_id` int DEFAULT NULL,
+  `mesh_id` int DEFAULT NULL,
+  `mesh_exit_id` int DEFAULT NULL,
+  `ap_profile_id` int DEFAULT NULL,
+  `ap_profile_exit_id` int DEFAULT NULL,
+  `ap_id` int DEFAULT NULL,
   `ip_address` varchar(40) NOT NULL,
   `last_contact_to_server` datetime DEFAULT NULL,
-  `state` tinyint(1) NOT NULL DEFAULT 0,
+  `state` tinyint(1) NOT NULL DEFAULT '0',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2291,17 +2256,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `openvpn_servers`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `openvpn_servers` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(64) NOT NULL DEFAULT '',
   `description` varchar(255) NOT NULL DEFAULT '',
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
-  `user_id` int(11) DEFAULT NULL,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
+  `user_id` int DEFAULT NULL,
   `local_remote` enum('local','remote') DEFAULT 'local',
   `protocol` enum('udp','tcp') DEFAULT 'udp',
   `ip_address` varchar(40) NOT NULL,
-  `port` int(6) NOT NULL,
+  `port` int NOT NULL,
   `vpn_gateway_address` varchar(40) NOT NULL,
   `vpn_bridge_start_address` varchar(40) NOT NULL,
   `vpn_mask` varchar(40) NOT NULL,
@@ -2312,7 +2277,7 @@ CREATE TABLE `openvpn_servers` (
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2331,15 +2296,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `permanent_user_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `permanent_user_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `permanent_user_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `permanent_user_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2357,23 +2322,23 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `permanent_user_notifications`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `permanent_user_notifications` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `permanent_user_id` int(11) DEFAULT NULL,
-  `active` tinyint(1) NOT NULL DEFAULT 1,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `permanent_user_id` int DEFAULT NULL,
+  `active` tinyint(1) NOT NULL DEFAULT '1',
   `method` enum('whatsapp','email','sms') DEFAULT 'email',
   `type` enum('daily','usage') DEFAULT 'daily',
   `address_1` varchar(255) DEFAULT NULL,
   `address_2` varchar(255) DEFAULT NULL,
-  `start` int(3) DEFAULT 80,
-  `increment` int(3) DEFAULT 10,
-  `last_value` int(3) DEFAULT NULL,
+  `start` int DEFAULT '80',
+  `increment` int DEFAULT '10',
+  `last_value` int DEFAULT NULL,
   `last_notification` datetime DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2392,16 +2357,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `permanent_user_settings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `permanent_user_settings` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `permanent_user_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `permanent_user_id` int NOT NULL,
   `name` varchar(255) NOT NULL,
   `value` varchar(255) NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2419,9 +2384,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `permanent_users`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `permanent_users` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(255) NOT NULL,
   `password` varchar(50) NOT NULL,
   `token` char(36) DEFAULT NULL,
@@ -2431,38 +2396,38 @@ CREATE TABLE `permanent_users` (
   `phone` varchar(50) NOT NULL,
   `email` varchar(100) NOT NULL,
   `auth_type` varchar(128) NOT NULL DEFAULT 'sql',
-  `active` tinyint(1) NOT NULL DEFAULT 0,
+  `active` tinyint(1) NOT NULL DEFAULT '0',
   `last_accept_time` datetime DEFAULT NULL,
   `last_reject_time` datetime DEFAULT NULL,
   `last_accept_nas` varchar(128) DEFAULT NULL,
   `last_reject_nas` varchar(128) DEFAULT NULL,
   `last_reject_message` varchar(255) DEFAULT NULL,
-  `perc_time_used` int(6) DEFAULT NULL,
-  `perc_data_used` int(6) DEFAULT NULL,
-  `data_used` bigint(20) DEFAULT NULL,
-  `data_cap` bigint(20) DEFAULT NULL,
-  `time_used` int(12) DEFAULT NULL,
-  `time_cap` int(12) DEFAULT NULL,
+  `perc_time_used` int DEFAULT NULL,
+  `perc_data_used` int DEFAULT NULL,
+  `data_used` bigint DEFAULT NULL,
+  `data_cap` bigint DEFAULT NULL,
+  `time_used` int DEFAULT NULL,
+  `time_cap` int DEFAULT NULL,
   `time_cap_type` enum('hard','soft') DEFAULT 'soft',
   `data_cap_type` enum('hard','soft') DEFAULT 'soft',
   `realm` varchar(50) NOT NULL DEFAULT '',
-  `realm_id` int(11) DEFAULT NULL,
+  `realm_id` int DEFAULT NULL,
   `profile` varchar(50) NOT NULL DEFAULT '',
-  `profile_id` int(11) DEFAULT NULL,
+  `profile_id` int DEFAULT NULL,
   `from_date` datetime DEFAULT NULL,
   `to_date` datetime DEFAULT NULL,
-  `track_auth` tinyint(1) NOT NULL DEFAULT 0,
-  `track_acct` tinyint(1) NOT NULL DEFAULT 1,
+  `track_auth` tinyint(1) NOT NULL DEFAULT '0',
+  `track_acct` tinyint(1) NOT NULL DEFAULT '1',
   `static_ip` varchar(50) NOT NULL DEFAULT '',
   `extra_name` varchar(100) NOT NULL DEFAULT '',
   `extra_value` varchar(100) NOT NULL DEFAULT '',
-  `country_id` int(11) DEFAULT NULL,
-  `language_id` int(11) DEFAULT NULL,
-  `user_id` int(11) DEFAULT NULL,
+  `country_id` int DEFAULT NULL,
+  `language_id` int DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=250 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=250 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2481,17 +2446,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `pptp_clients`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `pptp_clients` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(255) NOT NULL,
   `password` varchar(255) DEFAULT NULL,
   `ip` varchar(255) DEFAULT NULL,
-  `na_id` int(11) DEFAULT NULL,
+  `na_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2509,15 +2474,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `profile_component_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `profile_component_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `profile_component_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `profile_component_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2535,16 +2500,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `profile_components`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `profile_components` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(128) NOT NULL,
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
-  `user_id` int(11) DEFAULT NULL,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=73 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=73 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2563,15 +2528,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `profile_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `profile_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `profile_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `profile_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2589,16 +2554,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `profiles`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `profiles` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(128) NOT NULL,
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
-  `user_id` int(11) DEFAULT NULL,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2617,9 +2582,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `radacct`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `radacct` (
-  `radacctid` bigint(21) NOT NULL AUTO_INCREMENT,
+  `radacctid` bigint NOT NULL AUTO_INCREMENT,
   `acctsessionid` varchar(64) NOT NULL DEFAULT '',
   `acctuniqueid` varchar(32) NOT NULL DEFAULT '',
   `username` varchar(64) NOT NULL DEFAULT '',
@@ -2631,13 +2596,13 @@ CREATE TABLE `radacct` (
   `acctstarttime` datetime DEFAULT NULL,
   `acctupdatetime` datetime DEFAULT NULL,
   `acctstoptime` datetime DEFAULT NULL,
-  `acctinterval` int(12) DEFAULT NULL,
-  `acctsessiontime` int(12) unsigned DEFAULT NULL,
+  `acctinterval` int DEFAULT NULL,
+  `acctsessiontime` int unsigned DEFAULT NULL,
   `acctauthentic` varchar(32) DEFAULT NULL,
   `connectinfo_start` varchar(128) DEFAULT NULL,
   `connectinfo_stop` varchar(128) DEFAULT NULL,
-  `acctinputoctets` bigint(20) DEFAULT NULL,
-  `acctoutputoctets` bigint(20) DEFAULT NULL,
+  `acctinputoctets` bigint DEFAULT NULL,
+  `acctoutputoctets` bigint DEFAULT NULL,
   `calledstationid` varchar(50) NOT NULL DEFAULT '',
   `callingstationid` varchar(50) NOT NULL DEFAULT '',
   `acctterminatecause` varchar(32) NOT NULL DEFAULT '',
@@ -2649,8 +2614,8 @@ CREATE TABLE `radacct` (
   `framedinterfaceid` varchar(44) NOT NULL DEFAULT '',
   `delegatedipv6prefix` varchar(45) NOT NULL DEFAULT '',
   `class` varchar(64) DEFAULT NULL,
-  `acctstartdelay` int(12) DEFAULT NULL,
-  `acctstopdelay` int(12) DEFAULT NULL,
+  `acctstartdelay` int DEFAULT NULL,
+  `acctstopdelay` int DEFAULT NULL,
   `xascendsessionsvrkey` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`radacctid`),
   UNIQUE KEY `acctuniqueid` (`acctuniqueid`),
@@ -2668,7 +2633,7 @@ CREATE TABLE `radacct` (
   KEY `framedinterfaceid` (`framedinterfaceid`),
   KEY `delegatedipv6prefix` (`delegatedipv6prefix`),
   KEY `class` (`class`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2679,18 +2644,17 @@ LOCK TABLES `radacct` WRITE;
 /*!40000 ALTER TABLE `radacct` DISABLE KEYS */;
 /*!40000 ALTER TABLE `radacct` ENABLE KEYS */;
 UNLOCK TABLES;
-ALTER DATABASE `rd` CHARACTER SET utf8 COLLATE utf8_swedish_ci ;
+ALTER DATABASE `rd` CHARACTER SET utf8mb3 COLLATE utf8mb3_swedish_ci ;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;
 /*!50003 SET @saved_cs_results     = @@character_set_results */ ;
 /*!50003 SET @saved_col_connection = @@collation_connection */ ;
-/*!50003 SET character_set_client  = utf8 */ ;
-/*!50003 SET character_set_results = utf8 */ ;
-/*!50003 SET collation_connection  = utf8_general_ci */ ;
+/*!50003 SET character_set_client  = utf8mb3 */ ;
+/*!50003 SET character_set_results = utf8mb3 */ ;
+/*!50003 SET collation_connection  = utf8mb3_general_ci */ ;
 /*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
 /*!50003 SET sql_mode              = '' */ ;
 DELIMITER ;;
-/*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER radacct_after_update
-AFTER update ON radacct FOR EACH ROW BEGIN
+/*!50003 CREATE*/  /*!50003 TRIGGER `radacct_after_update` AFTER UPDATE ON `radacct` FOR EACH ROW BEGIN
 INSERT INTO user_stats 
   SET 
   radacct_id        = OLD.radacctid,
@@ -2708,7 +2672,7 @@ DELIMITER ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
 /*!50003 SET character_set_results = @saved_cs_results */ ;
 /*!50003 SET collation_connection  = @saved_col_connection */ ;
-ALTER DATABASE `rd` CHARACTER SET utf8 COLLATE utf8_general_ci ;
+ALTER DATABASE `rd` CHARACTER SET utf8mb3 COLLATE utf8mb3_general_ci ;
 
 --
 -- Table structure for table `radcheck`
@@ -2716,9 +2680,9 @@ ALTER DATABASE `rd` CHARACTER SET utf8 COLLATE utf8_general_ci ;
 
 DROP TABLE IF EXISTS `radcheck`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `radcheck` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
   `username` varchar(64) NOT NULL DEFAULT '',
   `attribute` varchar(64) NOT NULL DEFAULT '',
   `op` char(2) NOT NULL DEFAULT '==',
@@ -2726,7 +2690,7 @@ CREATE TABLE `radcheck` (
   PRIMARY KEY (`id`),
   KEY `username` (`username`(32)),
   KEY `FK_radcheck_ref_vouchers` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=10382 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10382 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2745,9 +2709,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `radgroupcheck`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `radgroupcheck` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
   `groupname` varchar(64) NOT NULL DEFAULT '',
   `attribute` varchar(64) NOT NULL DEFAULT '',
   `op` char(2) NOT NULL DEFAULT '==',
@@ -2757,7 +2721,7 @@ CREATE TABLE `radgroupcheck` (
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `groupname` (`groupname`(32))
-) ENGINE=InnoDB AUTO_INCREMENT=135 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=135 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2776,9 +2740,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `radgroupreply`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `radgroupreply` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
   `groupname` varchar(64) NOT NULL DEFAULT '',
   `attribute` varchar(64) NOT NULL DEFAULT '',
   `op` char(2) NOT NULL DEFAULT '=',
@@ -2788,7 +2752,7 @@ CREATE TABLE `radgroupreply` (
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `groupname` (`groupname`(32))
-) ENGINE=InnoDB AUTO_INCREMENT=51 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=51 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2807,9 +2771,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `radippool`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `radippool` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
   `pool_name` varchar(30) NOT NULL,
   `framedipaddress` varchar(15) NOT NULL DEFAULT '',
   `nasipaddress` varchar(15) NOT NULL DEFAULT '',
@@ -2821,15 +2785,15 @@ CREATE TABLE `radippool` (
   `nasidentifier` varchar(64) NOT NULL DEFAULT '',
   `extra_name` varchar(100) NOT NULL DEFAULT '',
   `extra_value` varchar(100) NOT NULL DEFAULT '',
-  `active` tinyint(1) NOT NULL DEFAULT 1,
-  `permanent_user_id` int(11) DEFAULT NULL,
+  `active` tinyint(1) NOT NULL DEFAULT '1',
+  `permanent_user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`),
   KEY `radippool_poolname_expire` (`pool_name`,`expiry_time`),
   KEY `framedipaddress` (`framedipaddress`),
   KEY `radippool_nasip_poolkey_ipaddress` (`nasipaddress`,`pool_key`,`framedipaddress`)
-) ENGINE=InnoDB AUTO_INCREMENT=169 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=169 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2848,18 +2812,18 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `radpostauth`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `radpostauth` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(64) NOT NULL DEFAULT '',
   `realm` varchar(64) DEFAULT NULL,
   `pass` varchar(64) NOT NULL DEFAULT '',
   `reply` varchar(32) NOT NULL DEFAULT '',
   `nasname` varchar(128) NOT NULL DEFAULT '',
-  `authdate` timestamp(6) NOT NULL DEFAULT current_timestamp(6) ON UPDATE current_timestamp(6),
+  `authdate` timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
   `class` varchar(64) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2878,9 +2842,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `radreply`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `radreply` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
   `username` varchar(64) NOT NULL DEFAULT '',
   `attribute` varchar(64) NOT NULL DEFAULT '',
   `op` char(2) NOT NULL DEFAULT '=',
@@ -2888,7 +2852,7 @@ CREATE TABLE `radreply` (
   PRIMARY KEY (`id`),
   KEY `username` (`username`(32)),
   KEY `FK_radreply_ref_vouchers` (`username`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2906,15 +2870,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `radusergroup`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `radusergroup` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(64) NOT NULL DEFAULT '',
   `groupname` varchar(64) NOT NULL DEFAULT '',
-  `priority` int(11) NOT NULL DEFAULT 1,
+  `priority` int NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   KEY `username` (`username`(32))
-) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2928,20 +2892,46 @@ INSERT INTO `radusergroup` VALUES (26,'unc-1hour','1Hour',5),(30,'1G-1Day','1G',
 UNLOCK TABLES;
 
 --
+-- Table structure for table `rd_groups`
+--
+
+DROP TABLE IF EXISTS `rd_groups`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `rd_groups` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  `created` datetime DEFAULT NULL,
+  `modified` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `rd_groups`
+--
+
+LOCK TABLES `rd_groups` WRITE;
+/*!40000 ALTER TABLE `rd_groups` DISABLE KEYS */;
+INSERT INTO `rd_groups` VALUES (8,'Administrators','2012-12-10 13:13:09','2012-12-10 13:13:09'),(9,'Access Providers','2012-12-10 13:13:19','2012-12-10 13:13:19'),(10,'Permanent Users','2012-12-10 13:13:28','2012-12-10 13:13:28');
+/*!40000 ALTER TABLE `rd_groups` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `realm_notes`
 --
 
 DROP TABLE IF EXISTS `realm_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `realm_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `realm_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `realm_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2959,11 +2949,11 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `realms`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `realms` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(64) NOT NULL DEFAULT '',
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
   `icon_file_name` varchar(128) NOT NULL DEFAULT 'logo.jpg',
   `phone` varchar(14) NOT NULL DEFAULT '',
   `fax` varchar(14) NOT NULL DEFAULT '',
@@ -2977,7 +2967,7 @@ CREATE TABLE `realms` (
   `country` char(50) NOT NULL DEFAULT '',
   `lat` double DEFAULT NULL,
   `lon` double DEFAULT NULL,
-  `user_id` int(11) DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   `twitter` varchar(255) NOT NULL DEFAULT '',
@@ -2988,11 +2978,11 @@ CREATE TABLE `realms` (
   `t_c_title` varchar(255) NOT NULL DEFAULT '',
   `t_c_content` text NOT NULL,
   `suffix` char(200) NOT NULL DEFAULT '',
-  `suffix_permanent_users` tinyint(1) NOT NULL DEFAULT 0,
-  `suffix_vouchers` tinyint(1) NOT NULL DEFAULT 0,
-  `suffix_devices` tinyint(1) NOT NULL DEFAULT 0,
+  `suffix_permanent_users` tinyint(1) NOT NULL DEFAULT '0',
+  `suffix_vouchers` tinyint(1) NOT NULL DEFAULT '0',
+  `suffix_devices` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3011,15 +3001,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `social_login_user_realms`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `social_login_user_realms` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `social_login_user_id` int(11) DEFAULT NULL,
-  `realm_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `social_login_user_id` int DEFAULT NULL,
+  `realm_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3037,9 +3027,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `social_login_users`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `social_login_users` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `provider` enum('Facebook','Google','Twitter') DEFAULT 'Facebook',
   `uid` varchar(100) NOT NULL DEFAULT '',
   `name` varchar(100) NOT NULL DEFAULT '',
@@ -3048,7 +3038,7 @@ CREATE TABLE `social_login_users` (
   `email` varchar(100) NOT NULL DEFAULT '',
   `image` varchar(100) NOT NULL DEFAULT '',
   `locale` varchar(5) NOT NULL DEFAULT '',
-  `timezone` tinyint(1) NOT NULL DEFAULT 0,
+  `timezone` tinyint(1) NOT NULL DEFAULT '0',
   `date_of_birth` date DEFAULT NULL,
   `gender` enum('male','female') DEFAULT 'male',
   `last_connect_time` datetime DEFAULT NULL,
@@ -3057,7 +3047,7 @@ CREATE TABLE `social_login_users` (
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3075,18 +3065,18 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `ssids`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `ssids` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(64) NOT NULL DEFAULT '',
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
-  `user_id` int(11) DEFAULT NULL,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
+  `user_id` int DEFAULT NULL,
   `extra_name` varchar(100) NOT NULL DEFAULT '',
   `extra_value` varchar(100) NOT NULL DEFAULT '',
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3105,15 +3095,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `tag_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `tag_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `tag_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `tag_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3131,16 +3121,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `tags`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `tags` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(128) NOT NULL,
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
-  `user_id` int(11) DEFAULT NULL,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3159,10 +3149,10 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `template_attributes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `template_attributes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `template_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `template_id` int DEFAULT NULL,
   `attribute` varchar(128) NOT NULL,
   `type` enum('Check','Reply') DEFAULT 'Check',
   `tooltip` varchar(200) NOT NULL,
@@ -3170,7 +3160,7 @@ CREATE TABLE `template_attributes` (
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3189,15 +3179,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `template_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `template_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `template_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `template_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3216,16 +3206,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `templates`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `templates` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(128) NOT NULL,
-  `available_to_siblings` tinyint(1) NOT NULL DEFAULT 1,
-  `user_id` int(11) DEFAULT NULL,
+  `available_to_siblings` tinyint(1) NOT NULL DEFAULT '1',
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3244,13 +3234,13 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `top_up_transactions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `top_up_transactions` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) DEFAULT NULL,
-  `permanent_user_id` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `permanent_user_id` int DEFAULT NULL,
   `permanent_user` varchar(255) DEFAULT NULL,
-  `top_up_id` int(11) DEFAULT NULL,
+  `top_up_id` int DEFAULT NULL,
   `type` enum('data','time','days_to_use') DEFAULT 'data',
   `action` enum('create','update','delete') DEFAULT 'create',
   `radius_attribute` varchar(30) NOT NULL DEFAULT '',
@@ -3259,7 +3249,7 @@ CREATE TABLE `top_up_transactions` (
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3277,20 +3267,20 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `top_ups`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `top_ups` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) DEFAULT NULL,
-  `permanent_user_id` int(11) DEFAULT NULL,
-  `data` bigint(11) DEFAULT NULL,
-  `time` int(11) DEFAULT NULL,
-  `days_to_use` int(11) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int DEFAULT NULL,
+  `permanent_user_id` int DEFAULT NULL,
+  `data` bigint DEFAULT NULL,
+  `time` int DEFAULT NULL,
+  `days_to_use` int DEFAULT NULL,
   `comment` varchar(255) NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   `type` enum('data','time','days_to_use') DEFAULT 'data',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3308,9 +3298,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `unknown_aps`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `unknown_aps` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
   `mac` varchar(255) NOT NULL,
   `vendor` varchar(255) DEFAULT NULL,
   `last_contact_from_ip` varchar(255) DEFAULT NULL,
@@ -3320,7 +3310,7 @@ CREATE TABLE `unknown_aps` (
   `new_server` varchar(255) NOT NULL DEFAULT '',
   `new_server_status` enum('awaiting','fetched','replied') DEFAULT 'awaiting',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3339,9 +3329,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `unknown_dynamic_clients`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `unknown_dynamic_clients` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `nasidentifier` varchar(128) NOT NULL DEFAULT '',
   `calledstationid` varchar(128) NOT NULL DEFAULT '',
   `last_contact` datetime DEFAULT NULL,
@@ -3351,7 +3341,7 @@ CREATE TABLE `unknown_dynamic_clients` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `nasidentifier` (`nasidentifier`),
   UNIQUE KEY `calledstationid` (`calledstationid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3369,20 +3359,20 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `unknown_nodes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `unknown_nodes` (
-  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
   `mac` varchar(255) NOT NULL,
   `vendor` varchar(255) DEFAULT NULL,
   `from_ip` varchar(15) NOT NULL DEFAULT '',
-  `gateway` tinyint(1) NOT NULL DEFAULT 1,
+  `gateway` tinyint(1) NOT NULL DEFAULT '1',
   `last_contact` datetime DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   `new_server` varchar(255) NOT NULL DEFAULT '',
   `new_server_status` enum('awaiting','fetched','replied') DEFAULT 'awaiting',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3400,15 +3390,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `user_notes`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `user_notes` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) NOT NULL,
-  `note_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `note_id` int NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3427,16 +3417,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `user_settings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `user_settings` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `user_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
   `name` varchar(255) NOT NULL,
   `value` varchar(255) NOT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=90 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=190 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3445,7 +3435,7 @@ CREATE TABLE `user_settings` (
 
 LOCK TABLES `user_settings` WRITE;
 /*!40000 ALTER TABLE `user_settings` DISABLE KEYS */;
-INSERT INTO `user_settings` VALUES (52,44,'map_zoom','18','2013-04-05 11:30:19','2015-07-10 03:33:42'),(53,44,'map_type','HYBRID','2013-04-05 11:30:19','2015-07-10 03:33:42'),(54,44,'map_lat','-25.737590494704','2013-04-05 11:30:19','2015-07-10 03:33:42'),(55,44,'map_lng','28.30269861188','2013-04-05 11:30:19','2015-07-10 03:33:42'),(56,44,'wallpaper','8.jpg','2013-04-06 13:51:50','2016-11-01 14:43:20'),(57,182,'map_zoom','18','2013-08-30 07:01:35','2013-08-30 07:01:35'),(58,182,'map_type','ROADMAP','2013-08-30 07:01:35','2013-08-30 07:01:35'),(59,182,'map_lat','42.33821464661343','2013-08-30 07:01:35','2013-08-30 07:01:35'),(60,182,'map_lng','-71.09557402167296','2013-08-30 07:01:35','2013-08-30 07:01:35'),(61,182,'wallpaper','1.jpg','2013-09-06 17:59:42','2016-05-04 04:59:04'),(62,44,'dynamic_client_map_zoom','18','2016-03-19 04:40:21','2016-03-19 04:40:21'),(63,44,'dynamic_client_map_type','ROADMAP','2016-03-19 04:40:21','2016-03-19 04:40:21'),(64,44,'dynamic_client_map_lat','42.33725929507717','2016-03-19 04:40:21','2016-03-19 04:40:21'),(65,44,'dynamic_client_map_lng','-71.09232318434691','2016-03-19 04:40:21','2016-03-19 04:40:21'),(86,44,'realm_id','36','2017-05-02 10:32:38','2017-05-02 10:32:38'),(87,44,'show_data_usage','0','2017-05-02 10:32:38','2017-05-02 10:32:38'),(88,44,'show_recent_failures','0','2017-05-02 10:32:38','2017-05-02 10:32:38'),(89,44,'compact_view','1','2017-05-02 10:32:38','2017-05-02 10:32:38');
+INSERT INTO `user_settings` VALUES (52,44,'map_zoom','18','2013-04-05 11:30:19','2015-07-10 03:33:42'),(53,44,'map_type','HYBRID','2013-04-05 11:30:19','2015-07-10 03:33:42'),(54,44,'map_lat','-25.737590494704','2013-04-05 11:30:19','2015-07-10 03:33:42'),(55,44,'map_lng','28.30269861188','2013-04-05 11:30:19','2015-07-10 03:33:42'),(56,44,'wallpaper','8.jpg','2013-04-06 13:51:50','2016-11-01 14:43:20'),(57,182,'map_zoom','18','2013-08-30 07:01:35','2013-08-30 07:01:35'),(58,182,'map_type','ROADMAP','2013-08-30 07:01:35','2013-08-30 07:01:35'),(59,182,'map_lat','42.33821464661343','2013-08-30 07:01:35','2013-08-30 07:01:35'),(60,182,'map_lng','-71.09557402167296','2013-08-30 07:01:35','2013-08-30 07:01:35'),(61,182,'wallpaper','1.jpg','2013-09-06 17:59:42','2016-05-04 04:59:04'),(62,44,'dynamic_client_map_zoom','18','2016-03-19 04:40:21','2016-03-19 04:40:21'),(63,44,'dynamic_client_map_type','ROADMAP','2016-03-19 04:40:21','2016-03-19 04:40:21'),(64,44,'dynamic_client_map_lat','42.33725929507717','2016-03-19 04:40:21','2016-03-19 04:40:21'),(65,44,'dynamic_client_map_lng','-71.09232318434691','2016-03-19 04:40:21','2016-03-19 04:40:21'),(185,44,'realm_id','36','2026-08-04 22:16:14','2026-08-04 22:16:14'),(186,44,'language','4_4','2026-08-04 22:16:14','2026-08-04 22:16:14'),(187,44,'show_data_usage','0','2026-08-04 22:16:14','2026-08-04 22:16:14'),(188,44,'show_recent_failures','0','2026-08-04 22:16:14','2026-08-04 22:16:14'),(189,44,'compact_view','0','2026-08-04 22:16:14','2026-08-04 22:16:14');
 /*!40000 ALTER TABLE `user_settings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -3455,15 +3445,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `user_ssids`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `user_ssids` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(64) NOT NULL DEFAULT '',
   `ssidname` varchar(64) NOT NULL DEFAULT '',
-  `priority` int(11) NOT NULL DEFAULT 1,
+  `priority` int NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   KEY `username` (`username`(32))
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3481,22 +3471,22 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `user_stats`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `user_stats` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `radacct_id` int(11) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `radacct_id` int NOT NULL,
   `username` varchar(64) NOT NULL DEFAULT '',
   `realm` varchar(64) DEFAULT '',
   `nasipaddress` varchar(15) NOT NULL DEFAULT '',
   `nasidentifier` varchar(64) NOT NULL DEFAULT '',
   `framedipaddress` varchar(15) NOT NULL DEFAULT '',
   `callingstationid` varchar(50) NOT NULL DEFAULT '',
-  `timestamp` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `acctinputoctets` bigint(20) NOT NULL,
-  `acctoutputoctets` bigint(20) NOT NULL,
+  `timestamp` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `acctinputoctets` bigint NOT NULL,
+  `acctoutputoctets` bigint NOT NULL,
   PRIMARY KEY (`id`),
   KEY `user_stats_index` (`radacct_id`,`username`,`realm`,`nasipaddress`,`nasidentifier`,`callingstationid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3514,9 +3504,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `users`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `users` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `username` varchar(255) NOT NULL,
   `password` varchar(50) NOT NULL,
   `token` char(36) DEFAULT NULL,
@@ -3525,18 +3515,18 @@ CREATE TABLE `users` (
   `address` varchar(255) NOT NULL,
   `phone` varchar(50) NOT NULL,
   `email` varchar(100) NOT NULL,
-  `active` tinyint(1) NOT NULL DEFAULT 0,
-  `monitor` tinyint(1) NOT NULL DEFAULT 0,
-  `country_id` int(11) DEFAULT NULL,
-  `group_id` int(11) NOT NULL,
-  `language_id` int(11) DEFAULT NULL,
-  `parent_id` int(11) DEFAULT NULL,
-  `lft` int(11) DEFAULT NULL,
-  `rght` int(11) DEFAULT NULL,
+  `active` tinyint(1) NOT NULL DEFAULT '0',
+  `monitor` tinyint(1) NOT NULL DEFAULT '0',
+  `country_id` int DEFAULT NULL,
+  `group_id` int NOT NULL,
+  `language_id` int DEFAULT NULL,
+  `parent_id` int DEFAULT NULL,
+  `lft` int DEFAULT NULL,
+  `rght` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=183 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=183 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3545,7 +3535,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (44,'root','9b2b0416194bfdd0db089b9c09fad3163eae5383','b4c6ac81-8c7c-4802-b50a-0a6380555b50','root','','','','',1,0,4,8,4,NULL,1,4,'2012-12-10 13:14:13','2017-02-24 19:25:48'),(182,'admin_college','b0451947e4b0ee5b5ee981afe174e6630d72ff58','521dc362-81a4-4a34-8a0b-052f03662c24','','','','','',1,0,4,9,4,44,2,3,'2013-08-28 11:31:14','2017-05-21 14:48:15');
+INSERT INTO `users` VALUES (44,'root','9b2b0416194bfdd0db089b9c09fad3163eae5383','b4c6ac81-8c7c-4802-b50a-0a6380555b50','root','','','','',1,0,4,8,4,NULL,1,4,'2012-12-10 13:14:13','2017-02-24 19:25:48'),(182,'admin_college','b0451947e4b0ee5b5ee981afe174e6630d72ff58','521dc362-81a4-4a34-8a0b-052f03662c24','','','','','',1,0,23,9,5,44,2,3,'2013-08-28 11:31:14','2026-07-31 23:23:04');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -3555,38 +3545,38 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `vouchers`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `vouchers` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `id` int NOT NULL AUTO_INCREMENT,
   `name` varchar(64) DEFAULT NULL,
   `batch` varchar(128) NOT NULL DEFAULT '',
   `status` enum('new','used','depleted','expired') DEFAULT 'new',
-  `perc_time_used` int(6) DEFAULT NULL,
-  `perc_data_used` int(6) DEFAULT NULL,
+  `perc_time_used` int DEFAULT NULL,
+  `perc_data_used` int DEFAULT NULL,
   `last_accept_time` datetime DEFAULT NULL,
   `last_reject_time` datetime DEFAULT NULL,
   `last_accept_nas` varchar(128) DEFAULT NULL,
   `last_reject_nas` varchar(128) DEFAULT NULL,
   `last_reject_message` varchar(255) DEFAULT NULL,
-  `user_id` int(11) DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
   `created` datetime NOT NULL,
   `modified` datetime NOT NULL,
   `extra_name` varchar(100) NOT NULL DEFAULT '',
   `extra_value` varchar(100) NOT NULL DEFAULT '',
   `password` varchar(30) NOT NULL DEFAULT '',
   `realm` varchar(50) NOT NULL DEFAULT '',
-  `realm_id` int(11) DEFAULT NULL,
+  `realm_id` int DEFAULT NULL,
   `profile` varchar(50) NOT NULL DEFAULT '',
-  `profile_id` int(11) DEFAULT NULL,
+  `profile_id` int DEFAULT NULL,
   `expire` varchar(10) NOT NULL DEFAULT '',
   `time_valid` varchar(10) NOT NULL DEFAULT '',
-  `data_used` bigint(20) DEFAULT NULL,
-  `data_cap` bigint(20) DEFAULT NULL,
-  `time_used` int(12) DEFAULT NULL,
-  `time_cap` int(12) DEFAULT NULL,
+  `data_used` bigint DEFAULT NULL,
+  `data_cap` bigint DEFAULT NULL,
+  `time_used` int DEFAULT NULL,
+  `time_cap` int DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `ak_vouchers` (`name`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -3598,6 +3588,14 @@ LOCK TABLES `vouchers` WRITE;
 INSERT INTO `vouchers` VALUES (1,'hardbikes','','new',NULL,NULL,NULL,NULL,NULL,NULL,NULL,44,'2017-05-04 00:46:10','2017-05-04 00:46:10','','','hardbikes','MESHdesk',36,'1G-1Day',15,'','',NULL,NULL,NULL,NULL);
 /*!40000 ALTER TABLE `vouchers` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Dumping events for database 'rd'
+--
+
+--
+-- Dumping routines for database 'rd'
+--
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -3608,4 +3606,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-03-12 13:43:27
+-- Dump completed on 2026-08-04 22:18:35

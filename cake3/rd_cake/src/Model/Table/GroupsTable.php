@@ -10,8 +10,9 @@ class GroupsTable extends Table
 {
     public function initialize(array $config)
     {
-        $this->addBehavior('Timestamp'); 
-        $this->addBehavior('Acl.Acl', ['type' => 'requester']); 
-        $this->hasMany('Users');    
+        $this->setTable('rd_groups');
+        $this->addBehavior('Timestamp');
+        $this->addBehavior('Acl.Acl', ['type' => 'requester']);
+        $this->hasMany('Users');
     }
 }

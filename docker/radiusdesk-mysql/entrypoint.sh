@@ -27,5 +27,5 @@ if [ "$CURRENT_OWNER" != "$TARGET_UID:$TARGET_GID" ]; then
     chown -R mysql:mysql /var/lib/mysql
 fi
 
-# Передаємо керування оригінальному скрипту MariaDB
+# Передаємо керування оригінальному скрипту MySQL
 exec /usr/local/bin/docker-entrypoint.sh "$@"

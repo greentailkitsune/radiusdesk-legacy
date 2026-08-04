@@ -7,6 +7,8 @@ App::uses('AppModel', 'Model');
  */
 class Group extends AppModel {
 
+	public $useTable = 'rd_groups';
+
 /**
  * Display field
  *

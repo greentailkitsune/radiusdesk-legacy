@@ -22,7 +22,7 @@ class UsersTable extends Table
         $this->addBehavior('Tree');
         $this->addBehavior('Acl.Acl', ['type' => 'requester']);
           
-        $this->belongsTo('Groups');
+        $this->belongsTo('RdGroups', ['className' => 'Groups', 'foreignKey' => 'group_id']);
         $this->belongsTo('Languages');
         $this->belongsTo('Countries');
         

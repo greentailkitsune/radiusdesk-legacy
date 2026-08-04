@@ -56,7 +56,7 @@ class TokenAuthComponent extends Component {
     protected function find_token_owner($token){
     
         $users  = TableRegistry::get('Users');
-        $user   = $users->find()->contain(['Groups'])->where(['Users.token' => $token])->first();
+        $user   = $users->find()->contain(['RdGroups'])->where(['Users.token' => $token])->first();
 
         if(!$user){
             return array('success' => false, 'message' => array('message' => __('No user for token')));
@@ -68,8 +68,8 @@ class TokenAuthComponent extends Component {
             }else{
                 $user = array(
                     'id'            => $user->id,
-                    'group_name'    => $user->group->name,
-                    'group_id'      => $user->group->id,
+                    'group_name'    => $user->rd_group->name,
+                    'group_id'      => $user->rd_group->id,
                     'monitor'       => $user->monitor,
                 );  
                 return array('success' => true, 'user' => $user);

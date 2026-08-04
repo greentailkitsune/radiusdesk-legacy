@@ -42,7 +42,7 @@ class DashboardController extends AppController{
             $user = $this->Auth->identify();
             if ($user){
                 //We can get the detail for the user
-                $u = $this->Users->find()->contain(['Groups'])->where(['Users.id' => $user['id']])->first();
+                $u = $this->Users->find()->contain(['RdGroups'])->where(['Users.id' => $user['id']])->first();
                
                 //Check for auto-compact setting
                 $auto_compact = false;
@@ -86,7 +86,7 @@ class DashboardController extends AppController{
         if((isset($this->request->query['token']))&&($this->request->query['token'] != '')){
         
             $token  = $this->request->query['token'];           
-            $user   = $this->Users->find()->contain(['Groups'])->where(['Users.token' => $token])->first();
+            $user   = $this->Users->find()->contain(['RdGroups'])->where(['Users.token' => $token])->first();
             
             if(!$user){
                 $this->set(array(
@@ -340,7 +340,7 @@ class DashboardController extends AppController{
     
     private function _get_user_detail($user,$auto_compact=false){
          
-        $group      = $user->group->name;
+        $group      = $user->rd_group->name;
         $username   = $user->username;
         $token      = $user->token;
         $id         = $user->id;

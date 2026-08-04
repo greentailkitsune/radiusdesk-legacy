@@ -20,7 +20,7 @@ class AccessProvidersController extends AppController{
     public function initialize(){  
         parent::initialize();  
           
-        $this->loadModel('Users'); 
+        $this->loadModel('Users');
         $this->loadModel('Groups');
           
         $this->loadComponent('Aa');

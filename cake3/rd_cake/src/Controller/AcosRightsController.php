@@ -89,13 +89,13 @@ class AcosRightsController extends AppController{
         $this->Groups   = TableRegistry::get('Groups');
         $g_q            = $this->Groups->find()->where(['Groups.name' => Configure::read('group.ap')])->first();
         $group_id       = $g_q->id;
-        
+
         if(isset($this->request->query['ap_id'])){
             $fk_id = $this->request->query['ap_id'];
             $model = 'Users';
         }else{
             $fk_id = $group_id;
-            $model = 'Groups';
+            $model = 'Groups';   //ACL model must match aros.model in DB ('Groups'), not ORM alias RdGroups
         }
         $items = array();
         foreach($q_r as $i){
@@ -209,7 +209,7 @@ class AcosRightsController extends AppController{
             $this->Groups   = TableRegistry::get('Groups');
             $g_q            = $this->Groups->find()->where(['Groups.name' => Configure::read('group.ap')])->first();
             $fk_id          = $g_q->id;
-            $model          = 'Groups';
+            $model          = 'Groups';   //ACL model must match aros.model in DB ('Groups'), not ORM alias RdGroups
         }
 
         if($this->request->data['allowed'] == false){

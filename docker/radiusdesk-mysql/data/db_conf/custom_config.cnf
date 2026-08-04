@@ -1,0 +1,3 @@
+[mysqld]
+sql_mode=STRICT_TRANS_TABLES,IGNORE_SPACE,NO_ENGINE_SUBSTITUTION
+mysql_native_password=ON

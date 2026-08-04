@@ -53,11 +53,11 @@ class ProfilesController extends AppController
             $ap_id = $this->request->query['ap_id'];  
             if($ap_id !== '0'){       
                 //Now we have to make the ap_id the 'user'
-                $q_ap = $this->Users->find()->where(['Users.id' => $ap_id])->contain(['Groups'])->first();
+                $q_ap = $this->Users->find()->where(['Users.id' => $ap_id])->contain(['RdGroups'])->first();
                 $ap_user                = [];
                 $ap_user['id']          = $q_ap->id;
-                $ap_user['group_name']  = $q_ap->group->name;
-                $ap_user['group_id']    = $q_ap->group->id;
+                $ap_user['group_name']  = $q_ap->rd_group->name;
+                $ap_user['group_id']    = $q_ap->rd_group->id;
                 //Override the user
                 $user = $ap_user;
             }  

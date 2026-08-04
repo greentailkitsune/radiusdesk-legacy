@@ -38,7 +38,7 @@ class User extends Entity
         if (!$groupId) {
             return null;
         }
-        return ['Groups' => ['id' => $groupId]]; //Change to 'Group'
+        return ['Groups' => ['id' => $groupId]]; //ACL model must match aros.model ('Groups' in DB), NOT the ORM alias RdGroups
     }
     
       

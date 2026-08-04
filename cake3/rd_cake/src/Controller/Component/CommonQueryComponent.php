@@ -52,7 +52,7 @@ class CommonQueryComponent extends Component {
         $contain_array   = array(
             'UserNotes' => ['Notes'],
             'Owners',
-            'Groups'        
+            'RdGroups'        
         );
         $query->contain($contain_array);
         $this->_common_sort($query,'username');
@@ -182,7 +182,7 @@ class CommonQueryComponent extends Component {
         $model   = $this->config('model');
         //== ONLY Access Providers ==
         $ap_name = Configure::read('group.ap');
-        array_push($where_clause,array('Groups.name' => $ap_name ));
+        array_push($where_clause,array('RdGroups.name' => $ap_name ));
         
         //If the user is an AP; we need to add an extra clause to only show all the AP's downward from its position in the tree
         if($user['group_name'] == Configure::read('group.ap')){  //AP 

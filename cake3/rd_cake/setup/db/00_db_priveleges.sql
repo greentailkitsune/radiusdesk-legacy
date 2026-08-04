@@ -1,4 +1,4 @@
-/* Setup priveleges */
-/* CREATE DATABASE rd; */
-GRANT ALL PRIVILEGES ON rd.* to 'rd'@'%' IDENTIFIED BY 'rd' WITH GRANT OPTION;
+/* Setup privileges */
+GRANT ALL PRIVILEGES ON rd.* TO 'rd'@'%' WITH GRANT OPTION;
+ALTER USER 'rd'@'%' IDENTIFIED WITH mysql_native_password BY 'rd';
 FLUSH PRIVILEGES;

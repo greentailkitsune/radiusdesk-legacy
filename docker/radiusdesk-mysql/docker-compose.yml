@@ -1,19 +1,19 @@
 services:
 
-# mariadb image
-  rdmariadb:
-    container_name: rariusdesk-mariadb
-    #image: mariadb:10.6
+# mysql image
+  rdmysqldb:
+    container_name: radiusdesk-mysql
+    #image: mysql:8.4
     build: .
     restart: always
     environment:
       - NEW_UID=1000
       - NEW_GID=1000
-      - MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=yes
-      #- MARIADB_ROOT_PASSWORD=
-      - MARIADB_USER=rd
-      - MARIADB_DATABASE=rd
-      - MARIADB_PASSWORD=rd
+      - MYSQL_ALLOW_EMPTY_PASSWORD=yes
+      #- MYSQL_ROOT_PASSWORD=
+      - MYSQL_USER=rd
+      - MYSQL_DATABASE=rd
+      - MYSQL_PASSWORD=rd
 
     volumes:
       - ./data/db_conf:/etc/mysql/conf.d:ro
