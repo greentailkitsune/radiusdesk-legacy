@@ -216,7 +216,24 @@ class DynamicDetailsController extends AppController {
                     array("DynamicPair.name" => $key, "DynamicPair.value" =>  $this->request->data[$key])
                 ); //OR query all the keys
 		     }
-		     
+
+		     //Normalise the scheme of the MikroTik hotspot links.
+		     //MikroTik hands 'link-login-only' back on the scheme the login page was opened with
+		     //(https when HTTPS login is enabled), but 'link-status'/'link-logout' are built
+		     //relative to the internal hotspot server and often come back as plain http.
+		     //Align the "lagging" links to the scheme MikroTik already used for link_login_only
+		     //so downstream consumers get a consistent protocol.
+		     if(!empty($q_array['link_login_only'])){
+		         $ref_scheme = parse_url($q_array['link_login_only'], PHP_URL_SCHEME);
+		         if($ref_scheme){
+		             foreach(array('link_status','link_logout','loginlink') as $link_key){
+		                 if(!empty($q_array[$link_key])){
+		                     $q_array[$link_key] = preg_replace('#^https?://#i', $ref_scheme.'://', $q_array[$link_key]);
+		                 }
+		             }
+		         }
+		     }
+
 		     $query_string =  http_build_query($q_array);
 		}
 		
