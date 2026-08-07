@@ -9,7 +9,7 @@ const mysql = require('mysql2/promise');
 
 // ___ Configuration ____
 const LOG_FILE = process.env.LOG_FILE || "/var/log/freeradius/radius.log";
-const WSPORT = process.env.WSPORT || 8000;
+const WSPORT_LISTEN = process.env.WSPORT_LISTEN || process.env.WSPORT || 8000;
 const DB_HOST = process.env.DB_HOST || "localhost";
 const DB_USER = process.env.DB_USER || "dbuser";
 const DB_PASS = process.env.DB_PASS || "dppassword";
@@ -111,9 +111,9 @@ io.on('connection', (socket) => {
 });
 
 // Start the server
-server.listen(WSPORT, '0.0.0.0', () => {
+server.listen(WSPORT_LISTEN, '0.0.0.0', () => {
     const protocol = SSL_ENABLED ? 'https' : 'http';
-    console.log(`🚀 Server up and running at ${protocol}://0.0.0.0:${WSPORT}`);
+    console.log(`🚀 Server up and running at ${protocol}://0.0.0.0:${WSPORT_LISTEN}`);
     console.log(`📖 Watching log file: ${LOG_FILE}`);
     console.log(`🗄️  Database host: ${DB_HOST}`);
 });
