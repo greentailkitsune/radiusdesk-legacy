@@ -172,7 +172,7 @@ server dynamic_clients {
 				&FreeRADIUS-Client-NAS-Type = "%{sql: SELECT type FROM nas WHERE nasname = '%{Packet-Src-IP-Address}'}"
 				# CUSTOM CHANGE: replaced &FreeRADIUS-Client-Virtual-Server with &FreeRADIUS-Client-Require-MA
 				#&FreeRADIUS-Client-Virtual-Server = "%{sql: SELECT server FROM nas WHERE nasname = '%{Packet-Src-IP-Address}'}"
-				&FreeRADIUS-Client-Require-MA = no
+				&FreeRADIUS-Client-Require-MA = yes
 			}
 
 		}
@@ -219,7 +219,7 @@ server dynamic_clients {
 		else {
 			update control {
 				&FreeRADIUS-Client-IP-Address = "%{Packet-Src-IP-Address}"
-				&FreeRADIUS-Client-Require-MA = no
+				&FreeRADIUS-Client-Require-MA = yes
 				&FreeRADIUS-Client-Secret = "testing123"
 				&FreeRADIUS-Client-Shortname = "%{Packet-Src-IP-Address}"
 				&FreeRADIUS-Client-NAS-Type = "other"
