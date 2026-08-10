@@ -24,6 +24,9 @@ services:
       - ./config/nginx/crt:/etc/nginx/crt:ro
       - ./data/autorun:/usr/local/bin/autorun
       - ./www:/var/www
+      - /opt/log/rd/nginx:/var/log/nginx
+      - /opt/log/rd/php-fpm:/var/log/php-fpm
+      - /opt/log/rd/freeradius:/var/log/freeradius
 
 
     restart: always
@@ -31,7 +34,7 @@ services:
     ports:
       - "80:80"
       - "443:443"
-      - "8000:8000"
+      - "8081:8081"
       - "9001:9001"
       - "1812:1812/udp"
       - "1813:1813/udp"
