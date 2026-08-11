@@ -721,7 +721,7 @@ accounting {
 	#  Update the wtmp file
 	#
 	#  If you don't use "radlast", you can delete this line.
-	unix
+	#unix
 
 	#
 	#  For Simultaneous-Use tracking.

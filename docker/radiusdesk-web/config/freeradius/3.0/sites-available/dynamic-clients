@@ -114,7 +114,7 @@ server dynamic_clients {
 		#	&FreeRADIUS-Client-IP-Address = "%{Packet-Src-IP-Address}"
 
 		#	# require_message_authenticator
-		#	&FreeRADIUS-Client-Require-MA = no
+		#	&FreeRADIUS-Client-Require-MA = yes
 
 		#	# secret
 		#	&FreeRADIUS-Client-Secret = "testing123"
