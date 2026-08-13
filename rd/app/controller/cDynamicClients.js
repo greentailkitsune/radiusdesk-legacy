@@ -53,6 +53,7 @@ Ext.define('Rd.controller.cDynamicClients', {
         urlAdd          : '/cake3/rd_cake/dynamic-clients/add.json',
         urlDelete       : '/cake3/rd_cake/dynamic-clients/delete.json',
 		urlEdit         : '/cake3/rd_cake/dynamic-clients/edit.json',
+        urlEditRealmSettings : '/cake3/rd_cake/dynamic-clients/edit-realm-settings.json',
 		urlNoteAdd      : '/cake3/rd_cake/dynamic-clients/note-add.json',
 		urlView         : '/cake3/rd_cake/dynamic-clients/view.json',
 		urlViewPhoto    : '/cake3/rd_cake/dynamic-clients/view_photo.json',
@@ -126,6 +127,9 @@ Ext.define('Rd.controller.cDynamicClients', {
             },
             'pnlRealmsForDynamicClientOwner #chkAvailSub':{
                 change:     me.gridRealmsForDynamicClientOwnerChkAvailSub
+            },
+            'pnlRealmsForDynamicClientOwner #save' :{
+                click:      me.pnlDcRealmsSave
             }, 
             'pnlDynamicClient #tabRealms': {
                 activate:   me.tabRealmsActivate
@@ -534,14 +538,61 @@ Ext.define('Rd.controller.cDynamicClients', {
         var grid    = pnl.down("gridRealmsForDynamicClientOwner");
         if(chk.getValue() == true){
             grid.hide();
-            
         }else{
             grid.show();
+            grid.getStore().load();
         }
-        //Clear the grid:
-        grid.getStore().getProxy().setExtraParam('clear_flag',true);
-        grid.getStore().load();
-        grid.getStore().getProxy().setExtraParam('clear_flag',false);
+    },
+    pnlDcRealmsSave: function(button){
+        var me      = this;
+        var pnlR    = button.up('pnlRealmsForDynamicClientOwner');
+        var pnlDc   = button.up('pnlDynamicClient');
+        var dc_id   = pnlDc.dynamic_client_id;
+        var grid    = pnlR.down('gridRealmsForDynamicClientOwner');
+        var chkAA   = pnlR.down('#chkAvailForAll');
+        var chkAS   = pnlR.down('#chkAvailSub');
+        var a_to_s  = (chkAS.getValue() == true) ? 1 : 0;
+        var aa_flag = (chkAA.getValue() == true) ? 1 : 0;
+
+        //Persist the realm settings of the Dynamic Client
+        Ext.Ajax.request({
+            url         : me.getUrlEditRealmSettings(),
+            method      : 'POST',
+            params      : {'id': dc_id, 'available_to_siblings': a_to_s, 'avail_for_all': aa_flag},
+            success     : function(response, opts){
+                var jsonData = Ext.JSON.decode(response.responseText);
+                if(jsonData.success){
+                    pnlDc.record.set('available_to_siblings',(chkAS.getValue() == true));
+                    if(chkAA.getValue() == true){
+                        pnlDc.record.set('realms',[]);
+                    }
+                    me.reload();
+                    grid.getStore().load();
+                    Ext.ux.Toaster.msg(
+                        i18n('sItems_modified'),
+                        i18n('sItems_modified_fine'),
+                        Ext.ux.Constants.clsInfo,
+                        Ext.ux.Constants.msgInfo
+                    );
+                }else{
+                    Ext.ux.Toaster.msg(
+                        i18n('sError_encountered'),
+                        i18n('sProblems_updating_the_item'),
+                        Ext.ux.Constants.clsWarn,
+                        Ext.ux.Constants.msgWarn
+                    );
+                }
+            },
+            failure     : function(response, opts){
+                Ext.ux.Toaster.msg(
+                    i18n('sError_encountered'),
+                    i18n('sProblems_updating_the_item'),
+                    Ext.ux.Constants.clsWarn,
+                    Ext.ux.Constants.msgWarn
+                );
+            },
+            scope       : me
+        });
     },
     gridRealmsForDynamicClientOwnerReload: function(button){
         var me      = this;
@@ -559,8 +610,16 @@ Ext.define('Rd.controller.cDynamicClients', {
     gridRealmsForDynamicClientOwnerChkAvailSub: function(chk){
         var me      = this;
         var a_to_s  = chk.getValue();
+        var pnlR    = chk.up('pnlRealmsForDynamicClientOwner');
         var grid    = chk.up('gridRealmsForDynamicClientOwner');
-        grid.getStore().getProxy().setExtraParam('owner_id',me.owner_id);
+        if(grid == null){
+            grid    = pnlR.down('gridRealmsForDynamicClientOwner');
+        }
+        var owner_id    = me.owner_id;
+        if((pnlR != null)&&(pnlR.record != null)){
+            owner_id    = pnlR.record.get('user_id');
+        }
+        grid.getStore().getProxy().setExtraParam('owner_id',owner_id);
         grid.getStore().getProxy().setExtraParam('available_to_siblings',a_to_s);
         grid.getStore().load();
     }, 

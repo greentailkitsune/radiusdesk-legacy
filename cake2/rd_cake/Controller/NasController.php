@@ -853,6 +853,57 @@ class NasController extends AppController {
         }
     }
 
+    public function edit_realm_settings(){
+        //__ Authentication + Authorization __
+        $user = $this->_ap_right_check();
+        if(!$user){
+            return;
+        }
+        $user_id = $user['id'];
+
+        if(isset($this->request->data['id'])){
+            $this->{$this->modelClass}->id = $this->request->data['id'];
+
+            //available_to_siblings
+            if(array_key_exists('available_to_siblings',$this->request->data)){
+                $a_to_s = $this->request->data['available_to_siblings'];
+                if(($a_to_s == 1)||($a_to_s == '1')||($a_to_s === true)||($a_to_s == 'true')){
+                    $this->request->data['available_to_siblings'] = 1;
+                }else{
+                    $this->request->data['available_to_siblings'] = 0;
+                }
+            }else{
+                $this->request->data['available_to_siblings'] = 0;
+            }
+
+            //If the NAS should be available to any realm, remove all its realm associations
+            if(array_key_exists('avail_for_all',$this->request->data)){
+                $aa = $this->request->data['avail_for_all'];
+                if(($aa == 1)||($aa == '1')||($aa === true)||($aa == 'true')){
+                    $this->Na->NaRealm->deleteAll(array('NaRealm.na_id' => $this->request->data['id']), false);
+                }
+                unset($this->request->data['avail_for_all']);
+            }
+
+            if ($this->{$this->modelClass}->save($this->request->data)) {
+                $this->set(array(
+                    'success' => true,
+                    '_serialize' => array('success')
+                ));
+            }else{
+                $this->set(array(
+                    'success' => false,
+                    '_serialize' => array('success')
+                ));
+            }
+        }else{
+            $this->set(array(
+                'success' => false,
+                '_serialize' => array('success')
+            ));
+        }
+    }
+
     public function view_photo(){
         //__ Authentication + Authorization __
         $user = $this->_ap_right_check();

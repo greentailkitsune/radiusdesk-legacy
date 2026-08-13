@@ -397,6 +397,62 @@ class DynamicClientsController extends AppController{
         }
     }
 
+    public function editRealmSettings(){
+
+        $user = $this->_ap_right_check();
+        if(!$user){
+            return;
+        }
+
+        $cdata = $this->request->getData();
+
+        if ($this->request->is('post')) {
+
+            if(isset($cdata['id'])){
+
+                //available_to_siblings
+                if(array_key_exists('available_to_siblings',$cdata)){
+                    $a_to_s = $cdata['available_to_siblings'];
+                    $cdata['available_to_siblings'] = (($a_to_s == 1)||($a_to_s == '1')||($a_to_s === true)||($a_to_s == 'true')) ? 1 : 0;
+                }else{
+                    $cdata['available_to_siblings'] = 0;
+                }
+
+                //If it should be available to any realm, remove all its realm associations
+                if(array_key_exists('avail_for_all',$cdata)){
+                    $aa = $cdata['avail_for_all'];
+                    if(($aa == 1)||($aa == '1')||($aa === true)||($aa == 'true')){
+                        $this->loadModel('DynamicClientRealms');
+                        $this->DynamicClientRealms->deleteAll(
+                            ['DynamicClientRealms.dynamic_client_id' => $cdata['id']]
+                        );
+                    }
+                    unset($cdata['avail_for_all']);
+                }
+
+                $modelEntity = $this->{$this->main_model}->get($cdata['id']);
+                $modelEntity = $this->{$this->main_model}->patchEntity($modelEntity, $cdata);
+
+                if ($this->{$this->main_model}->save($modelEntity)) {
+                    $this->set([
+                        'success' => true,
+                        '_serialize' => ['success']
+                    ]);
+                }else{
+                    $this->set([
+                        'success' => false,
+                        '_serialize' => ['success']
+                    ]);
+                }
+            }else{
+                $this->set([
+                    'success' => false,
+                    '_serialize' => ['success']
+                ]);
+            }
+        }
+    }
+
 
     public function view(){
 

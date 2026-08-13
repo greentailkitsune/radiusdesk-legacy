@@ -31,6 +31,21 @@ Ext.define('Rd.view.nas.pnlNas', {
             gridR.getStore().getProxy().setExtraParam('owner_id',me.record.get('user_id'));
             gridR.getStore().getProxy().setExtraParam('available_to_siblings',me.record.get('available_to_siblings'));
 
+            //Reflect the current availability settings of the NAS on the checkboxes
+            var pnlR        = me.down('pnlRealmsForNasOwner');
+            var chkAvailAll = pnlR.down('#chkAvailForAll');
+            var chkAvailSub = pnlR.down('#chkAvailSub');
+            var a_to_s      = !!me.record.get('available_to_siblings');
+            chkAvailSub.setValue(a_to_s);
+            gridR.getStore().getProxy().setExtraParam('available_to_siblings',a_to_s);
+            if(Ext.isEmpty(me.record.get('realms'))){
+                chkAvailAll.setValue(true);
+                gridR.hide();
+            }else{
+                chkAvailAll.setValue(false);
+                gridR.show();
+            }
+
             var gridA   = me.down('gridNasAvailability');
             gridA.getStore().getProxy().setExtraParam('nas_id',me.nas_id);
 

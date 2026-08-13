@@ -3,7 +3,8 @@ Ext.define('Rd.view.nas.gridRealmsForNasOwner' ,{
     alias : 'widget.gridRealmsForNasOwner',
     border: false,
     requires:   ['Rd.view.components.advCheckColumn'],
-    realFlag : false, 
+    realFlag : false,
+    editFlag : false,
     columns: [
         {xtype: 'rownumberer'},
         { text: i18n('sName'),    dataIndex: 'name',      tdCls: 'gridTree', flex: 1},
@@ -35,15 +36,21 @@ Ext.define('Rd.view.nas.gridRealmsForNasOwner' ,{
 
         if(me.realFlag){
             urlUpdate  = '/cake3/rd_cake/realms/update-na-realm.json';
-            me.tbar = [ 
-                { xtype: 'button',  iconCls: 'b-reload', glyph: Rd.config.icnReload,   scale: 'large', itemId: 'reload',   tooltip:    i18n('sReload')},
-                { xtype: 'tbseparator' },
-                {xtype: 'checkboxfield',boxLabel  : i18n('sMake_available_to_sub_providers'), cls : 'lblRd',
-                    itemId      : 'chkAvailSub',
-                    name        : 'available_to_siblings',
-                    inputValue  : true
-                }       
-            ];
+            if(me.editFlag){
+                me.tbar = [ 
+                    { xtype: 'button',  iconCls: 'b-reload', glyph: Rd.config.icnReload,   scale: 'large', itemId: 'reload',   tooltip:    i18n('sReload')}
+                ];
+            }else{
+                me.tbar = [ 
+                    { xtype: 'button',  iconCls: 'b-reload', glyph: Rd.config.icnReload,   scale: 'large', itemId: 'reload',   tooltip:    i18n('sReload')},
+                    { xtype: 'tbseparator' },
+                    {xtype: 'checkboxfield',boxLabel  : i18n('sMake_available_to_sub_providers'), cls : 'lblRd',
+                        itemId      : 'chkAvailSub',
+                        name        : 'available_to_siblings',
+                        inputValue  : true
+                    }
+                ];
+            }
         }else{
             me.tbar = [ 
                 { xtype: 'button',  iconCls: 'b-reload',  glyph: Rd.config.icnReload,  scale: 'large', itemId: 'reload',   tooltip:    i18n('sReload')}      

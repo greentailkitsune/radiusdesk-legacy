@@ -55,6 +55,7 @@ Ext.define('Rd.controller.cNas', {
         urlEditPptp:        '/cake2/rd_cake/nas/edit_pptp.json',
         urlViewNas:         '/cake2/rd_cake/nas/view_nas.json',
         urlEditNas:         '/cake2/rd_cake/nas/edit_nas.json',
+        urlEditRealmSettings: '/cake2/rd_cake/nas/edit_realm_settings.json',
         urlMapDelete:       '/cake2/rd_cake/nas/delete_map.json',
         urlMapSave:         '/cake2/rd_cake/nas/edit_map.json',
         urlViewPhoto:       '/cake2/rd_cake/nas/view_photo.json',
@@ -203,6 +204,9 @@ Ext.define('Rd.controller.cNas', {
             },
             'pnlRealmsForNasOwner #chkAvailSub':{
                 change:     me.chkAvailSubTab
+            },
+            'pnlRealmsForNasOwner #save' :{
+                click:      me.pnlRealmsSave
             },
             //Daa the Edit componet's events
             'pnlNas #tabOpenVpn': {
@@ -518,15 +522,61 @@ Ext.define('Rd.controller.cNas', {
         var grid    = pnl.down("gridRealmsForNasOwner");
         if(chk.getValue() == true){
             grid.hide();
-            
         }else{
             grid.show();
+            grid.getStore().load();
         }
-        //Clear the grid:
-        //FIXME THIS DOES NOT SEEM TO WORK
-        grid.getStore().getProxy().setExtraParam('clear_flag',true);
-        grid.getStore().load();
-        grid.getStore().getProxy().setExtraParam('clear_flag',false);
+    },
+    pnlRealmsSave: function(button){
+        var me      = this;
+        var pnlR    = button.up('pnlRealmsForNasOwner');
+        var pnlN    = button.up('pnlNas');
+        var nas_id  = pnlN.nas_id;
+        var grid    = pnlR.down('gridRealmsForNasOwner');
+        var chkAA   = pnlR.down('#chkAvailForAll');
+        var chkAS   = pnlR.down('#chkAvailSub');
+        var a_to_s  = (chkAS.getValue() == true) ? 1 : 0;
+        var aa_flag = (chkAA.getValue() == true) ? 1 : 0;
+
+        //Persist the realm settings of the NAS
+        Ext.Ajax.request({
+            url         : me.getUrlEditRealmSettings(),
+            method      : 'POST',
+            params      : {'id': nas_id, 'available_to_siblings': a_to_s, 'avail_for_all': aa_flag},
+            success     : function(response, opts){
+                var jsonData = Ext.JSON.decode(response.responseText);
+                if(jsonData.success){
+                    pnlN.record.set('available_to_siblings',(chkAS.getValue() == true));
+                    if(chkAA.getValue() == true){
+                        pnlN.record.set('realms',[]);
+                    }
+                    me.reload();
+                    grid.getStore().load();
+                    Ext.ux.Toaster.msg(
+                        i18n('sItems_modified'),
+                        i18n('sItems_modified_fine'),
+                        Ext.ux.Constants.clsInfo,
+                        Ext.ux.Constants.msgInfo
+                    );
+                }else{
+                    Ext.ux.Toaster.msg(
+                        i18n('sError_encountered'),
+                        i18n('sProblems_updating_the_item'),
+                        Ext.ux.Constants.clsWarn,
+                        Ext.ux.Constants.msgWarn
+                    );
+                }
+            },
+            failure     : function(response, opts){
+                Ext.ux.Toaster.msg(
+                    i18n('sError_encountered'),
+                    i18n('sProblems_updating_the_item'),
+                    Ext.ux.Constants.clsWarn,
+                    Ext.ux.Constants.msgWarn
+                );
+            },
+            scope       : me
+        });
     },
     gridRealmsForNasOwnerReload: function(button){
         var me      = this;
@@ -1422,16 +1472,9 @@ Ext.define('Rd.controller.cNas', {
     },
     chkAvailSubTab: function(chk){
         var me      = this;
-        var grid    = chk.up('gridRealmsForNasOwner');
-        if(chk.getValue() == true){
-            grid.getStore().getProxy().setExtraParam('available_to_siblings',true);
-        }else{
-            grid.getStore().getProxy().setExtraParam('available_to_siblings',false);
-        }
-        //Clear the grid:
-        grid.getStore().getProxy().setExtraParam('clear_flag',true);
+        var grid    = chk.up('pnlRealmsForNasOwner').down('gridRealmsForNasOwner');
+        grid.getStore().getProxy().setExtraParam('available_to_siblings',chk.getValue());
         grid.getStore().load();
-        grid.getStore().getProxy().setExtraParam('clear_flag',false);
     },
     tabPhotoActivate: function(tab){
         var me      = this;
