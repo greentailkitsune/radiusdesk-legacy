@@ -22,7 +22,7 @@ ENV LANGUAGE=en_US:en
 ENV LC_LANG=en_US.UTF-8
 ENV LC_ALL=en_US.UTF-8
 
-RUN apt-get install -y sudo supervisor bash-completion telnet nano iputils-ping cron unzip curl wget
+RUN apt-get install -y sudo supervisor bash-completion telnet nano iputils-ping cron fping unzip curl wget
 
 # Install NodeJS
 RUN apt-get install -y dirmngr apt-transport-https lsb-release ca-certificates && \

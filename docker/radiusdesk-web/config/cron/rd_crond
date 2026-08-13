@@ -1,127 +1,27 @@
-
-# =============================================================================
-# RADIUSdesk cron jobs
-# Розташування в контейнері: /etc/cron.d/rd_crond
-# Виконуються від імені www-data через cake2 Console CLI
-# =============================================================================
-
-# -----------------------------------------------------------------------------
-# Rd mon — моніторинг точок доступу (AP/Node)
-# Shell: RdShell → Task: Monitor
-# Що робить: перевіряє стан online/offline кожного AP за даними radacct/heartbeat.
-#   Оновлює поле `last_contact` та змінює статус вузлів у БД.
-#   Є підрежими: --ping (ICMP-перевірка) та --heartbeat (перевірка за часом останньої
-#   активності в radacct). Результати відображаються у вкладці AP Reports.
-# Інтервал: кожні 15 хвилин
-# -----------------------------------------------------------------------------
-*/15 * * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake Rd mon >> /dev/null 2>&1
-
-# -----------------------------------------------------------------------------
-# Rd debug_check — автоматична зупинка debug-трасування
-# Shell: RdShell → Task: Debug
-# Що робить: перевіряє чи не вийшов час у запущених сесіях debug-трасування
-#   FreeRADIUS. Якщо debug-сесія перевищила таймаут — зупиняє її та очищає
-#   відповідний запис у БД. Захищає від того, щоб debug-режим не залишився
-#   увімкненим назавжди після збою браузера або мережі.
-# Інтервал: кожну хвилину
-# -----------------------------------------------------------------------------
+#NAS monitoring - every minute; per-NAS ping_interval is enforced inside the shell (last_contact gating)
+* * * * * www-data /usr/bin/flock -n /tmp/rdmon.lock /usr/bin/timeout 600 /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake Rd mon >> /dev/null 2>&1
 * * * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake Rd debug_check >> /dev/null 2>&1
-
-# -----------------------------------------------------------------------------
-# Rd auto_close — автоматичне закриття відкритих radacct-сесій
-# Shell: RdShell → Task: Autoclose
-# Що робить: знаходить записи в таблиці radacct де acctstoptime IS NULL
-#   (сесія не була коректно закрита — AP відключився без надсилання Stop-пакету).
-#   Примусово закриває такі записи проставляючи час зупинки та причину
-#   'Lost-Carrier'. Важливо для коректного обліку часу та трафіку.
-# Інтервал: кожну хвилину
-# -----------------------------------------------------------------------------
 * * * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake Rd auto_close >> /dev/null 2>&1
-
-# -----------------------------------------------------------------------------
-# Accounting — обробка нових RADIUS accounting-подій
-# Shell: AccountingShell → Tasks: Counters, Usage
-# Що робить: читає таблицю new_accountings (туди FreeRADIUS пише кожен
-#   Accounting-Stop пакет через rlm_sql). Для кожного запису визначає тип
-#   користувача (voucher або permanent_user), знаходить профіль із лімітами
-#   (час/трафік), розраховує поточне використання та порівнює з лімітом.
-#   Якщо ліміт вичерпано — позначає voucher як depleted або вимикає
-#   permanent_user. Після обробки очищає таблицю new_accountings (TRUNCATE).
-# Інтервал: кожну хвилину
-# -----------------------------------------------------------------------------
 * * * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake Accounting >> /dev/null 2>&1
-
-# -----------------------------------------------------------------------------
-# Voucher — перевірка та закінчення терміну дії ваучерів
-# Shell: VoucherShell → Tasks: Counters, Usage
-# Що робить: перебирає всі ваучери зі статусом 'new' або 'used' та перевіряє
-#   два критерії:
-#   1. Rd-Voucher attribute: якщо ліміт часу/трафіку вичерпано — статус → depleted
-#   2. Expiration attribute: якщо поточна дата перевищила термін дії → статус → expired
-#   Відрізняється від Accounting тим, що перевіряє навіть ваучери без активних
-#   сесій (наприклад, ваучер купили але не використали, а термін вийшов).
-# Інтервал: кожні 15 хвилин
-# -----------------------------------------------------------------------------
 */15 * * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake Voucher >> /dev/null 2>&1
 
-# -----------------------------------------------------------------------------
-# Removeduplicates — видалення дублікатів у таблиці radacct
-# Shell: RemoveduplicatesShell
-# Що робить: знаходить записи в radacct де acctuniqueid зустрічається більше
-#   одного разу (дублі виникають при retry від NAS або при збоях мережі).
-#   Залишає тільки перший запис, решту видаляє. Запобігає подвійному обліку
-#   трафіку та некоректним звітам у Data Usage.
-# Інтервал: кожні 2 хвилини
-# -----------------------------------------------------------------------------
+#Every two minutes; you ma want to increase it on bigger deployments
 */2 * * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake Removeduplicates >> /dev/null 2>&1
 
-# -----------------------------------------------------------------------------
-# [ВИМКНЕНО] Freeradius — перезапуск FreeRADIUS при необхідності
-# Shell: FreeradiusShell
-# Що робить: перевіряв стан процесу radiusd та перезапускав його якщо він
-#   завис або впав. Більше не потрібен починаючи з FreeRADIUS 3, оскільки
-#   dynamic clients оброблюються інакше і демон більш стабільний.
-# -----------------------------------------------------------------------------
+#Every 10 minutes to keep it stable
+#Note this is not needed any more in FR3 since we make it part of the dynamic clients 
 #*/10 * * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake Freeradius >> /dev/null 2>&1
 
-# -----------------------------------------------------------------------------
-# [ВИМКНЕНО] AutoAddDevices — автоматичне прив'язування MAC-адрес до користувачів
-# Shell: AutoAddDevicesShell
-# Що робить: для користувачів з увімкненим прапором auto_add_devices знаходить
-#   нові MAC-адреси в radacct та автоматично додає їх як дозволені пристрої.
-#   Вмикати лише якщо використовується функція MAC-bypass.
-# -----------------------------------------------------------------------------
+#Every 10 minutes check the auto add table to assign devices to users with this feature enabled
 #*/10 * * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake AutoAddDevices >> /dev/null 2>&1
 
-# -----------------------------------------------------------------------------
-# AutoCleanMESHdesk — очищення старих даних MESHdesk
-# Shell: AutoCleanMESHdeskShell
-# Що робить: видаляє записи старші за 7 днів з таблиць node_ibss_connections
-#   та node_stations. Ці таблиці накопичують дані про з'єднання між mesh-вузлами
-#   та підключені станції (клієнти). Без очищення таблиці необмежено ростуть
-#   та сповільнюють mesh-звіти.
-# Інтервал: щодня о 01:30
-# -----------------------------------------------------------------------------
+#Clean up the old MESHdesk data once a day
 30 1 * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake AutoCleanMESHdesk >> /dev/null 2>&1
 
-# -----------------------------------------------------------------------------
-# [ВИМКНЕНО] EmailVouchers — розсилка ваучерів електронною поштою
-# Shell: EmailVouchersShell
-# Що робить: знаходить ваучери у стані 'pending_email' та відправляє їх
-#   на вказану адресу. Вмикати лише якщо налаштовано SMTP та використовується
-#   функція email-доставки ваучерів.
-# -----------------------------------------------------------------------------
+#Uncomment this if you want to check for Vouchers that has to be sent out via email
 #*/15 * * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake EmailVouchers >> /dev/null 2>&1
 
-# -----------------------------------------------------------------------------
-# OptimiseUserStats — оптимізація таблиці user_stats
-# Shell: OptimiseUserStatsShell
-# Що робить: стискає записи в таблиці user_stats, групуючи рядки за годинами
-#   (замість окремого рядка на кожну сесію — один рядок на годину на
-#   користувача). Також видаляє записи старші за встановлений порог.
-#   Зменшує розмір таблиці та пришвидшує побудову графіків Data Usage.
-#   Зберігає checkpoint в таблиці checks (поле user_stats_end_time) щоб
-#   наступний запуск продовжив з того місця де зупинився.
-# Інтервал: щодня о 02:30
-# -----------------------------------------------------------------------------
+#Clean up and optimise radacct and user_stats tables once a day 
 30 2 * * * www-data /usr/share/nginx/html/cake2/rd_cake/Console/cake -app /usr/share/nginx/html/cake2/rd_cake OptimiseUserStats >> /dev/null 2>&1
+
+

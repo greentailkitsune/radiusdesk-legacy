@@ -22,7 +22,9 @@ $dispatcher = 'Cake' . $ds . 'Console' . $ds . 'ShellDispatcher.php';
 
 if (function_exists('ini_set')) {
 	$root = dirname(dirname(dirname(__FILE__)));
-	ini_set('include_path', $root . $ds . 'lib' . PATH_SEPARATOR . ini_get('include_path'));
+	$app = dirname(dirname(__FILE__));
+	$core = $app . $ds . 'vendor' . $ds . 'cakephp' . $ds . 'cakephp' . $ds . 'lib';
+	ini_set('include_path', $core . PATH_SEPARATOR . $root . $ds . 'lib' . PATH_SEPARATOR . ini_get('include_path'));
 }
 
 if (!include ($dispatcher)) {

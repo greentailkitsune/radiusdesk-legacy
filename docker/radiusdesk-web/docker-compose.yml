@@ -19,7 +19,7 @@ services:
 
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - ./config/cron/rd_crond:/etc/cron.d/rd_crond:ro
+      - ./config/cron:/opt/temp/cron.d:ro
       - ./config/nginx/http.conf:/etc/nginx/sites-available/default:ro
       - ./config/nginx/crt:/etc/nginx/crt:ro
       - ./data/autorun:/usr/local/bin/autorun
