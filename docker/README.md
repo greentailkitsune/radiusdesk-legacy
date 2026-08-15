@@ -28,7 +28,7 @@ project/
 │   │   ├── data/
 │   │   │   └── autorun/
 │   │   └── www/                  # Project code goes here
-│   └── radiusdesk-mariadb/
+│   └── radiusdesk-mysql/
 │       ├── docker-compose.yml
 │       ├── Dockerfile
 │       ├── entrypoint.sh
@@ -64,7 +64,7 @@ project/
    ~/radiusdesk-project/
    └── docker/
        ├── radiusdesk-web/
-       └── radiusdesk-mariadb/
+       └── radiusdesk-mysql/
    ```
 
 2. **Clone the web application repository:**
@@ -125,7 +125,7 @@ The `.env` file is located at `docker/radiusdesk-web/www/.env`.
 | Parameter | Description | Example |
 |---|---|---|
 | `DEBUG` | Debug mode | `true` / `false` |
-| `DB_HOST` | Database host (Docker service name) | `rdmariadb` |
+| `DB_HOST` | Database host (Docker service name) | `rdmysql` |
 | `DB_PORT` | MySQL port | `3306` |
 | `DB_USER` | Database user | `rd` |
 | `DB_PASS` | Database password | `rd` |
@@ -150,14 +150,14 @@ The `.env` file is located at `docker/radiusdesk-web/www/.env`.
 
 ---
 
-## MariaDB Setup
+## MySQL Setup
 
-MariaDB uses a custom entrypoint that adjusts the UID/GID for the `mysql` user (default `999:999`).
+MySQL uses a custom entrypoint that adjusts the UID/GID for the `mysql` user (default `999:999`).
 
 Structure:
 
 ```
-docker/radiusdesk-mariadb/
+docker/radiusdesk-mysql/
 ├── docker-compose.yml
 ├── Dockerfile
 ├── entrypoint.sh
@@ -174,7 +174,7 @@ docker/radiusdesk-mariadb/
 Create required directories (if missing):
 
 ```bash
-mkdir -p docker/radiusdesk-mariadb/data/db_data/data
+mkdir -p docker/radiusdesk-mysql/data/db_data/data
 ```
 
 Database parameters are set via `environment` in `docker-compose.yml`:
@@ -183,11 +183,11 @@ Database parameters are set via `environment` in `docker-compose.yml`:
 |---|---|
 | `NEW_UID` | UID for the mysql user (should match the host file owner) |
 | `NEW_GID` | GID for the mysql group |
-| `MARIADB_USER` | Database user |
-| `MARIADB_DATABASE` | Database name |
-| `MARIADB_PASSWORD` | User password |
+| `MYSQL_USER` | Database user |
+| `MYSQL_DATABASE` | Database name |
+| `MYSQL_PASSWORD` | User password |
 
-> **Note:** In `docker-compose.yml` the `container_name` is set to `rariusdesk-mariadb` — this may be a typo. Change it to `radiusdesk-mariadb` if needed.
+> **Note:** In `docker-compose.yml` the `container_name` is set to `rariusdesk-mysql` — this may be a typo. Change it to `radiusdesk-mariadb` if needed.
 
 ---
 
@@ -229,10 +229,10 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 
 ## Build and Run
 
-### MariaDB
+### MySQL
 
 ```bash
-cd docker/radiusdesk-mariadb
+cd docker/radiusdesk-mysql
 docker compose up -d --build
 ```
 
@@ -261,7 +261,7 @@ docker compose logs -f
 
    You should see:
    - `radiusdesk-legacy` (or your container name)
-   - `radiusdesk-mariadb` (or `rariusdesk-mariadb`)
+   - `radiusdesk-mysql` (or `rariusdesk-mariadb`)
 
 2. **Open in browser:**
 
@@ -295,8 +295,8 @@ docker compose logs -f
 # Stop web
 cd docker/radiusdesk-web && docker compose down
 
-# Stop MariaDB
-cd docker/radiusdesk-mariadb && docker compose down
+# Stop MySQL
+cd docker/radiusdesk-mysql && docker compose down
 ```
 
 To stop and remove volumes (this will delete database data):

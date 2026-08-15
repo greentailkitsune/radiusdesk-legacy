@@ -28,7 +28,7 @@ project/
 │   │   ├── data/
 │   │   │   └── autorun/
 │   │   └── www/                  # Сюди копіюється код проекту
-│   └── radiusdesk-mariadb/
+│   └── radiusdesk-mysql/
 │       ├── docker-compose.yml
 │       ├── Dockerfile
 │       ├── entrypoint.sh
@@ -64,7 +64,7 @@ project/
    ~/radiusdesk-project/
    └── docker/
        ├── radiusdesk-web/
-       └── radiusdesk-mariadb/
+       └── radiusdesk-mysql/
    ```
 
 2. **Клонуйте репозиторій з кодом веб-проекту:**
@@ -125,7 +125,7 @@ project/
 | Параметр | Опис | Приклад |
 |---|---|---|
 | `DEBUG` | Режим налагодження | `true` / `false` |
-| `DB_HOST` | Хост бази даних (ім'я сервісу в Docker) | `rdmariadb` |
+| `DB_HOST` | Хост бази даних (ім'я сервісу в Docker) | `rdmysql` |
 | `DB_PORT` | Порт MySQL | `3306` |
 | `DB_USER` | Користувач БД | `rd` |
 | `DB_PASS` | Пароль БД | `rd` |
@@ -150,14 +150,14 @@ project/
 
 ---
 
-## Підготовка MariaDB
+## Підготовка MySQL
 
-MariaDB використовує кастомний entrypoint, який змінює UID/GID для користувача `mysql` (за замовчуванням `999:999`).
+MySQL використовує кастомний entrypoint, який змінює UID/GID для користувача `mysql` (за замовчуванням `999:999`).
 
 Структура:
 
 ```
-docker/radiusdesk-mariadb/
+docker/radiusdesk-mysql/
 ├── docker-compose.yml
 ├── Dockerfile
 ├── entrypoint.sh
@@ -174,7 +174,7 @@ docker/radiusdesk-mariadb/
 Створіть необхідні каталоги (якщо їх немає):
 
 ```bash
-mkdir -p docker/radiusdesk-mariadb/data/db_data/data
+mkdir -p docker/radiusdesk-mysql/data/db_data/data
 ```
 
 Параметри БД задаються через `environment` у `docker-compose.yml`:
@@ -183,11 +183,11 @@ mkdir -p docker/radiusdesk-mariadb/data/db_data/data
 |---|---|
 | `NEW_UID` | UID для користувача mysql в контейнері (має збігатися з власником файлів на хості) |
 | `NEW_GID` | GID для групи mysql |
-| `MARIADB_USER` | Користувач БД |
-| `MARIADB_DATABASE` | Назва БД |
-| `MARIADB_PASSWORD` | Пароль користувача |
+| `MYSQL_USER` | Користувач БД |
+| `MYSQL_DATABASE` | Назва БД |
+| `MYSQL_PASSWORD` | Пароль користувача |
 
-> **Примітка:** У `docker-compose.yml` container_name вказано як `rariusdesk-mariadb` — це може бути друкарська помилка. За потреби змініть на `radiusdesk-mariadb`.
+> **Примітка:** У `docker-compose.yml` container_name вказано як `rariusdesk-mysql` — це може бути друкарська помилка. За потреби змініть на `radiusdesk-mariadb`.
 
 ---
 
@@ -229,10 +229,10 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 
 ## Збірка та запуск
 
-### MariaDB
+### MySQL
 
 ```bash
-cd docker/radiusdesk-mariadb
+cd docker/radiusdesk-mysql
 docker compose up -d --build
 ```
 
@@ -261,7 +261,7 @@ docker compose logs -f
 
    Мають бути запущені:
    - `radiusdesk-legacy` (або назва вашого контейнера)
-   - `radiusdesk-mariadb` (або `rariusdesk-mariadb`)
+   - `radiusdesk-mysql` (або `rariusdesk-mysql`)
 
 2. **Відкрийте в браузері:**
 
@@ -295,8 +295,8 @@ docker compose logs -f
 # Зупинити web
 cd docker/radiusdesk-web && docker compose down
 
-# Зупинити MariaDB
-cd docker/radiusdesk-mariadb && docker compose down
+# Зупинити MySQL
+cd docker/radiusdesk-mysql && docker compose down
 ```
 
 Щоб зупинити з видаленням томів (обережно — це видалить дані БД):

@@ -26,7 +26,7 @@ rd_cake/
 
 - Docker & Docker Compose (рекомендовано)
 - PHP 7.2+
-- MySQL / MariaDB (окремий контейнер, hostname: `rdmariadb`)
+- MySQL / MariaDB (окремий контейнер, hostname: `rdmysql`)
 - Freeradius 3.0 (в тому ж Docker-контейнері)
 - Composer
 
@@ -54,7 +54,7 @@ composer install
 Скопіюйте `.env.example` в `/var/www/.env`:
 
 ```
-DB_HOST=rdmariadb
+DB_HOST=rdmysql
 DB_PORT=3306
 DB_USER=rd
 DB_PASS=rd

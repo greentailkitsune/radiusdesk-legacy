@@ -47,7 +47,7 @@ composer install --no-dev
 Скопіюйте `.env.example` в `/var/www/.env`:
 
 ```
-DB_HOST=rdmariadb
+DB_HOST=rdmysql
 DB_PORT=3306
 DB_USER=rd
 DB_PASS=rd
